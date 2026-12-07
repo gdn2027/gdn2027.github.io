@@ -1,4 +1,14 @@
 {
+  "site": {
+    "title": "GDN 2027",
+    "full_title": "27th International Conference on Group Decision and Negotiation",
+    "date_label": "6–9 June 2027",
+    "location": "Chengdu, China",
+    "email": "gdn2027@gdnconference.org",
+    "hero_image": "static/images/tourism/kuanzhai.jpg",
+    "venue_image": "static/images/scu-wangjiang-gate.png",
+    "venue_status": "pending"
+  },
   "settings": {
     "program_status": "draft",
     "speakers_status": "draft",
@@ -11,428 +21,7 @@
     "currency": "CNY"
   },
   "speakers": [],
-  "committees": [
-    {
-      "group": "Honorary Chairs",
-      "name": "Liping Fang",
-      "affiliation": "Toronto Metropolitan University, Canada",
-      "group_order": 1.0,
-      "order": 1.0
-    },
-    {
-      "group": "Honorary Chairs",
-      "name": "Pascale Zaraté",
-      "affiliation": "Toulouse Capitole University, France",
-      "group_order": 1.0,
-      "order": 2.0
-    },
-    {
-      "group": "General Chairs",
-      "name": "Tomasz Wachowicz",
-      "affiliation": "University of Economics in Katowice, Poland",
-      "group_order": 2.0,
-      "order": 1.0
-    },
-    {
-      "group": "General Chairs",
-      "name": "Danielle Costa Morais",
-      "affiliation": "Federal University of Pernambuco, Brazil",
-      "group_order": 2.0,
-      "order": 2.0
-    },
-    {
-      "group": "Program Chairs",
-      "name": "Marek Szopa",
-      "affiliation": "University of Economics in Katowice, Poland",
-      "group_order": 3.0,
-      "order": 1.0
-    },
-    {
-      "group": "Program Chairs",
-      "name": "Ginger Ke",
-      "affiliation": "Memorial University of Newfoundland, Canada",
-      "group_order": 3.0,
-      "order": 2.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Adiel Teixeira de Almeida",
-      "affiliation": "Federal University of Pernambuco, Brazil",
-      "group_order": 4.0,
-      "order": 1.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Alberto Franco",
-      "affiliation": "University of Bristol Business School, UK",
-      "group_order": 4.0,
-      "order": 2.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Bo Yu",
-      "affiliation": "Dalhousie University, Canada",
-      "group_order": 4.0,
-      "order": 3.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Bogumił Kamiński",
-      "affiliation": "Warsaw School of Economics, Poland",
-      "group_order": 4.0,
-      "order": 4.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Carolina Lino Martins",
-      "affiliation": "Federal University of Mato Grosso do Sul, Brazil",
-      "group_order": 4.0,
-      "order": 5.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Colin Eden",
-      "affiliation": "Strathclyde University, UK",
-      "group_order": 4.0,
-      "order": 6.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Danielle Costa Morais",
-      "affiliation": "Federal University of Pernambuco, Brazil",
-      "group_order": 4.0,
-      "order": 7.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Dorota Górecka",
-      "affiliation": "Nicolaus Copernicus University in Toruń, Poland",
-      "group_order": 4.0,
-      "order": 8.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Eduarda Frej",
-      "affiliation": "Federal University of Pernambuco, Brazil",
-      "group_order": 4.0,
-      "order": 9.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Ewa Roszkowska",
-      "affiliation": "Bialystok University of Technology, Poland",
-      "group_order": 4.0,
-      "order": 10.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Fran Ackermann",
-      "affiliation": "Curtin University, Australia",
-      "group_order": 4.0,
-      "order": 11.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Fuad Aleskerov",
-      "affiliation": "HSE University, Russia",
-      "group_order": 4.0,
-      "order": 12.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Ginger Ke",
-      "affiliation": "Memorial University of Newfoundland, Canada",
-      "group_order": 4.0,
-      "order": 13.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "G.J. de Vreede",
-      "affiliation": "Stevens Institute of Technology, USA",
-      "group_order": 4.0,
-      "order": 14.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Haiyan Xu",
-      "affiliation": "University of Aeronautics and Astronautics, China",
-      "group_order": 4.0,
-      "order": 15.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Hannu Nurmi",
-      "affiliation": "University of Turku, Finland",
-      "group_order": 4.0,
-      "order": 16.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "José María Moreno-Jiménez",
-      "affiliation": "University of Zaragoza, Spain",
-      "group_order": 4.0,
-      "order": 17.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Katia Sycara",
-      "affiliation": "Carnegie Mellon University, USA",
-      "group_order": 4.0,
-      "order": 18.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Keith Hipel",
-      "affiliation": "University of Waterloo, Canada",
-      "group_order": 4.0,
-      "order": 19.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Kevin Li",
-      "affiliation": "University of Windsor, Canada",
-      "group_order": 4.0,
-      "order": 20.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Liping Fang",
-      "affiliation": "Toronto Metropolitan University, Canada",
-      "group_order": 4.0,
-      "order": 21.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Luis Dias",
-      "affiliation": "University of Coimbra, Portugal",
-      "group_order": 4.0,
-      "order": 22.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Maisa Mendonça Silva",
-      "affiliation": "Federal University of Pernambuco, Brazil",
-      "group_order": 4.0,
-      "order": 23.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Marc Kilgour Wilfrid Laurier University",
-      "affiliation": "Canada",
-      "group_order": 4.0,
-      "order": 24.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Mareike Schoop",
-      "affiliation": "University of Hohenheim, Germany",
-      "group_order": 4.0,
-      "order": 25.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Maria Teresa Escobar",
-      "affiliation": "Universidad de Zaragoza, Spain",
-      "group_order": 4.0,
-      "order": 26.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Masahide Horita",
-      "affiliation": "University of Tokyo, Japan",
-      "group_order": 4.0,
-      "order": 27.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Michael Filzmoser",
-      "affiliation": "TU Wien, Austria",
-      "group_order": 4.0,
-      "order": 28.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Muhammed-Fatih Kaya",
-      "affiliation": "University of Hohenheim, Germany",
-      "group_order": 4.0,
-      "order": 29.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Nikolaos Matsatsinis",
-      "affiliation": "Technical University of Crete, Greece",
-      "group_order": 4.0,
-      "order": 30.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Pascale Zaraté",
-      "affiliation": "Université Toulouse 1 Capitole, France",
-      "group_order": 4.0,
-      "order": 31.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Przemyslaw Szufel",
-      "affiliation": "Warsaw School of Economics, Poland",
-      "group_order": 4.0,
-      "order": 32.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Raimo Hämäläinen",
-      "affiliation": "Aalto University, Finnland",
-      "group_order": 4.0,
-      "order": 33.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Rudolf Vetschera",
-      "affiliation": "University of Vienna, Austria",
-      "group_order": 4.0,
-      "order": 34.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Sabine Köszegi",
-      "affiliation": "TU Wien, Austria",
-      "group_order": 4.0,
-      "order": 35.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Shawei He",
-      "affiliation": "Nanjing University of Aeronautics and Astronautics, China",
-      "group_order": 4.0,
-      "order": 36.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "ShiKui Wu",
-      "affiliation": "Lakehead University, Canada",
-      "group_order": 4.0,
-      "order": 37.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Shinan Zhao",
-      "affiliation": "Jiangsu University of Science and Technology, China",
-      "group_order": 4.0,
-      "order": 38.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Tomasz Szapiro",
-      "affiliation": "Warsaw School of Economics, Poland",
-      "group_order": 4.0,
-      "order": 39.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Tomasz Wachowicz",
-      "affiliation": "University of Economics in Katowice, Poland",
-      "group_order": 4.0,
-      "order": 40.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Tung X. Bui",
-      "affiliation": "University of Hawaii, USA",
-      "group_order": 4.0,
-      "order": 41.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Yufei Yuan",
-      "affiliation": "McMaster University, Canada",
-      "group_order": 4.0,
-      "order": 42.0
-    },
-    {
-      "group": "Program Committee",
-      "name": "Zhen Zhang",
-      "affiliation": "Dalian University of Technology, China",
-      "group_order": 4.0,
-      "order": 43.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Tomasz Wachowicz",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 1.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Marek Szopa",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 2.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Maciej Nowak",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 3.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Tadeusz Trzaskalik",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 4.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Ewa Michalska",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 5.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Jerzy Michnik",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 6.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Krzysztof Targiel",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 7.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Renata Dudzińska-Baryła",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 8.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Anna Gorczyca-Goraj",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 9.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Krzysztof Grzanka",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 10.0
-    },
-    {
-      "group": "Local Program and Organizing Committee",
-      "name": "Sławomir Jarek",
-      "affiliation": "",
-      "group_order": 5.0,
-      "order": 11.0
-    }
-  ],
+  "committees": [],
   "dates": [
     {
       "group": "Deadline for proposals for streams, sessions, and panels:",
@@ -558,7 +147,7 @@
       "hotel_id": "atour-kehua",
       "name": "Atour Hotel · Sichuan University Kehua North Road",
       "name_zh": "成都四川大学科华北路亚朵酒店",
-      "stars": 4,
+      "stars": 4.0,
       "category_source": "https://uk.trip.com/hotels/chengdu-hotel-detail-118280723/atour-hotel-sichuan-university-wangjiang-campus-metro-station-jiu-yan-bridge-chengdu/",
       "address": "No. 36 Kehua North Road, Wuhou District, Chengdu",
       "address_zh": "成都市武侯区科华北路36号",
@@ -573,7 +162,7 @@
       "hotel_id": "mercure-jiuyanqiao",
       "name": "Mercure Chengdu Jiuyanqiao",
       "name_zh": "成都九眼桥美居酒店",
-      "stars": 4,
+      "stars": 4.0,
       "category_source": "https://all.accor.com/hotel/B7D4/index.en.shtml",
       "address": "Building 2, Sunshine New City, No. 87, Section 5, East First Ring Road, Jinjiang District, Chengdu",
       "address_zh": "成都市锦江区一环路东五段87号阳光新业中心2号楼",
@@ -588,7 +177,7 @@
       "hotel_id": "hanwen-hejiangting",
       "name": "Hejiangting Hanwen Hotel",
       "name_zh": "成都合江亭翰文大酒店",
-      "stars": 4,
+      "stars": 4.0,
       "category_source": "https://www.trip.com/hotels/chengdu-hotel-detail-397159/hejiangting-hanwen-hotel/",
       "address": "No. 138 Binjiang East Road, Jinjiang District, Chengdu",
       "address_zh": "成都市锦江区滨江东路138号",
@@ -603,7 +192,7 @@
       "hotel_id": "atour-nijiaqiao",
       "name": "Atour Hotel · Wangjiang Campus Nijiaqiao Metro Station",
       "name_zh": "成都四川大学望江校区倪家桥地铁站亚朵酒店",
-      "stars": 4,
+      "stars": 4.0,
       "category_source": "https://www.priceline.com/hotel-deals/en-us/P5000471708/H168854804/atour-hotel-chengdu-consulate-road-wangjiang-campus-of-sichuan-university.ssp",
       "address": "No. 2 Lingshiguan Road, Wuhou District, Chengdu",
       "address_zh": "成都市武侯区领事馆路2号",
@@ -618,7 +207,7 @@
       "hotel_id": "ibis-kehua",
       "name": "ibis Chengdu Kehua",
       "name_zh": "宜必思成都科华酒店",
-      "stars": 3,
+      "stars": 3.0,
       "category_source": "https://all.accor.com/hotel/6450/index.en.shtml",
       "address": "No. 10 Hangkong Road, Wuhou District, Chengdu",
       "address_zh": "成都市武侯区航空路10号",
@@ -630,5 +219,6 @@
       "order": 5.0
     }
   ],
-  "news": []
+  "news": [],
+  "build_id": "79bb9991f7193f81366d"
 }
