@@ -10,7 +10,7 @@
     "venue_status": "pending"
   },
   "settings": {
-    "program_status": "draft",
+    "program_status": "published",
     "speakers_status": "draft",
     "program_pdf": "",
     "program_updated": "",
@@ -220,5 +220,5 @@
     }
   ],
   "news": [],
-  "build_id": "79bb9991f7193f81366d"
+  "build_id": "cecedddac50bbaad713a"
 }
