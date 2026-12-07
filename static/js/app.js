@@ -144,7 +144,7 @@ const FIXED_CONFERENCE={
 };
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db, program, activeDay, activeSpeaker, activeSchedule='programme';
+let content={templates:{}}, db, program, activeDay, activeSpeaker, activeSchedule='programme';
 const main=$('#main');
 function safeUrl(value){
  const url=String(value||'').trim();
@@ -185,18 +185,17 @@ function latestNews(){
 }
 function home(){
  const s=db.site,news=latestNews();
- const topics=[['Methodological Foundations','Methods for shared decisions and negotiation.'],['Theoretical Foundations','Models of preferences, bargaining and conflict.'],['Technological Foundations','Intelligent tools and decision support systems.'],['Behavioural Aspects','People, communication and collective choice.'],['Systems Design and Use','Designing support for collaboration.'],['Applications','Research connected to real decisions.']];
- const conferenceDays=['2027-06-06','2027-06-07','2027-06-08','2027-06-09'];
- return `<section class="hero"><img src="${esc(s.hero_image)}" alt="Kuanzhai Alleys in Chengdu"><div class="container hero-inner"><h1><span class="conference-prefix">27th International Conference on</span>Group Decision<br><em>and Negotiation</em></h1><p>Connecting research, perspectives and practice in collective decision making.</p><div class="hero-meta"><span><strong>${esc(s.date_label)}</strong><small>Four days of research and exchange</small></span><span><strong>${esc(s.location)}</strong><small>Venue to be confirmed</small></span></div><div class="actions"><a class="btn" href="#call-for-papers">Call for papers</a><a class="btn light" href="#schedule">Conference programme</a><a class="btn outline" href="#hotel-information">Plan your stay</a></div></div></section>
+ const conferenceDays=[...new Set(program.sessions.filter(s=>s.type!=='social').map(s=>s.date))].sort();
+ return `<section class="hero"><img src="${esc(s.hero_image)}" alt="Kuanzhai Alleys in Chengdu"><div class="container hero-inner">${templateHtml('home-hero-heading')}<div class="hero-meta"><span><strong>${esc(s.date_label)}</strong><small>Four days of research and exchange</small></span><span><strong>${esc(s.location)}</strong><small>Venue to be confirmed</small></span></div><div class="actions"><a class="btn" href="#call-for-papers">Call for papers</a><a class="btn light" href="#schedule">Conference programme</a><a class="btn outline" href="#hotel-information">Plan your stay</a></div></div></section>
  <div class="quickbar"><div class="container quick-grid"><a href="#call-for-papers"><small>RESEARCH</small><strong>Call for papers & streams</strong></a><a href="#important-dates-2"><small>DEADLINES</small><strong>Important dates</strong></a><a href="#hotel-information"><small>PLAN YOUR VISIT</small><strong>Hotels & travel</strong></a></div></div>
- <section class="section"><div class="container welcome-grid ${news?'':'no-news'}"><div class="welcome"><span class="eyebrow">Welcome to Chengdu</span><h2>A meeting place for<br>ideas and collaboration.</h2><p>The 27th International Conference on Group Decision and Negotiation brings the international GDN community to Chengdu, China, from <strong>6 to 9 June 2027</strong>.</p><p>The GDN conference series has brought researchers and practitioners together in cities including Glasgow, Toronto, Toulouse, Nanjing and Loughborough, with recent editions in Tokyo (2023), Porto (2024), Zaragoza (2025) and Katowice (2026). Continuing this tradition in Chengdu, participants will exchange advances in group decision and negotiation, discuss emerging methods and applications, and develop ideas through dialogue and constructive feedback.</p><p>A dedicated doctoral track gives students an opportunity to present work in progress and receive guidance from experienced researchers.</p><p>The conference venue in Chengdu is <strong>to be confirmed</strong>. Venue details and arrival instructions will be announced.</p></div>${news}</div></section>
- <section class="section alt scope-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Many perspectives. A shared conversation.</span><h2>Conference scope</h2></div><a href="#scope">Explore the full scope</a></div><div class="scope-grid">${topics.map((t,i)=>`<article class="scope-card"><span class="scope-number">${String(i+1).padStart(2,'0')}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}</div></div></section>
+ <section class="section"><div class="container welcome-grid ${news?'':'no-news'}"><div class="welcome">${templateHtml('home-welcome')}</div>${news}</div></section>
+ <section class="section alt scope-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Many perspectives. A shared conversation.</span><h2>Conference scope</h2></div><a href="#scope">Explore the full scope</a></div><div class="scope-grid">${templateHtml('home-scope')}</div></div></section>
  ${db.settings.speakers_status==='published'?`<section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Ideas that move the field</span><h2>Invited speakers</h2></div><a href="#keynote-speakers">Talks & biographies</a></div>${db.speakers.length?`<div class="speaker-grid">${[...db.speakers].sort((a,b)=>a.order-b.order).map(p=>`<a class="speaker-card" href="#keynote-speakers?speaker=${encodeURIComponent(p.speaker_id)}">${p.image?`<div class="portrait"><img loading="lazy" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}"></div>`:''}<h3>${esc(p.name)}</h3><div class="affiliation">${esc(p.affiliation)}</div><div class="talk">${esc(p.talk_title)}</div></a>`).join('')}</div>`:pending('Speakers to be announced','The invited speakers and their talks will be introduced here.')}</div></section>`:""}
  ${isProgramPublished()?`<section class="section alt"><div class="container"><div class="section-heading"><div><span class="eyebrow">6–9 June 2027</span><h2>Conference programme</h2></div><a href="#schedule">Programme & social events</a></div>${isProgramPublished()?`<div class="day-overview">${conferenceDays.map(date=>{const rows=program.sessions.filter(p=>p.date===date);const featured=rows.filter(p=>['keynote','plenary','doctoral'].includes(p.type));return `<a href="#schedule?day=${date}"><span>${dayLabel(date).short}</span><strong>${dayLabel(date).long}</strong><p>${featured.length?featured.map(p=>esc(p.title)).join('<br>'):'View the day’s programme'}</p></a>`;}).join('')}</div><p class="program-note">All times are local to Chengdu (${esc(db.settings.timezone_label)}).</p>`:pending('Programme to be announced','The detailed programme for 6–9 June 2027 will be published here.')} </div></section>`:""}`;
 }
 function dayLabel(date){const d=new Date(date+'T12:00:00Z');return {short:d.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'}),long:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})};}
 function dateLabel(date,year=true){return new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',...(year?{year:'numeric'}:{}),timeZone:'UTC'});}
-function templateHtml(id){return document.getElementById(id)?.innerHTML.trim()||'';}
+function templateHtml(id){return content.templates[id]||'';}
 function richText(text){return String(text||'').split(/\n\s*\n/).filter(t=>t.trim()).map(t=>t.startsWith('- ')?`<ul>${t.split('\n').map(line=>`<li>${md(line.replace(/^- /,''))}</li>`).join('')}</ul>`:`<p>${md(t)}</p>`).join('');}
 function groupedRows(rows){const groups=new Map();for(const row of [...rows].sort((a,b)=>a.group_order-b.group_order||a.order-b.order)){if(!groups.has(row.group))groups.set(row.group,[]);groups.get(row.group).push(row);}return [...groups];}
 function committees(){
@@ -239,16 +238,22 @@ function speakers(){
  if(!speaker)return pending('Invited speakers','The GDN 2027 invited speakers will be announced here.');
  return `<div class="speaker-tabs" role="tablist" aria-label="Invited speakers">${rows.map((s,i)=>`<button type="button" role="tab" id="speaker-tab-${esc(s.speaker_id)}" data-speaker="${esc(s.speaker_id)}" aria-controls="speaker-panel" aria-selected="${s.speaker_id===activeSpeaker}" tabindex="${s.speaker_id===activeSpeaker?'0':'-1'}"><span class="speaker-tab-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${esc(s.name)}</button>`).join('')}</div><section id="speaker-panel" role="tabpanel" aria-labelledby="speaker-tab-${esc(activeSpeaker)}">${speakerPanel(speaker)}</section>`;
 }
+function streamsHtml(){
+ const rows=content.streams||[];
+ return templateHtml('page-streams')+(rows.length?rows.map((s,i)=>`<details class="stream-section" ${i===0?'open':''}><summary>${esc(s.title)}</summary><div class="stream-body">${s.organizers?'<p>Stream organizers:</p><p>'+md(s.organizers)+'</p>':''}${s.description_html?'<p>Stream description:</p>'+s.description_html:''}</div></details>`).join(''):pending('Streams to be announced','The research streams will be announced here.'));
+}
 function detail(page){
  let body=templateHtml('page-'+page.page_id);
  if(page.visible===false)body=pending(page.page_id==='venue'?'Venue to be confirmed':'Committee information to be announced','This information will be published when available.');
+ else if(page.content_status!=='published')body=pending(page.title+' to be announced','This information will be published when available.');
+ else if(page.page_id==='streams')body=streamsHtml();
  else if(page.page_id==='schedule')body=schedule();
  else if(page.page_id==='keynote-speakers')body=speakers();
  else if(page.page_id==='committees')body=page.content_status==='published'?committees():pending('Committee members to be announced','The GDN 2027 committee members will be announced here.');
  else if(page.page_id==='important-dates-2')body=importantDates();
  else if(page.page_id==='hotel-information')body=body.replace('<div id="hotel-list"></div>',hotels());
  else if(page.page_id==='registration' && db.fees.length)body=`<div class="table-scroll"><table><thead><tr><th>Fees (${esc(db.settings.currency)})</th><th>Early bird${db.settings.early_bird_until?'<br>until '+dateLabel(db.settings.early_bird_until,false):''}</th><th>Regular${db.settings.regular_until?'<br>until '+dateLabel(db.settings.regular_until,false):''}</th></tr></thead><tbody>${db.fees.map(f=>`<tr><td>${esc(f.category)}</td><td>${Number(f.early_amount).toFixed(2)}</td><td>${Number(f.regular_amount).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`+body.replace(/<div class="coming-soon">.*?<\/div>/s,'');
- return `<div class="page-head"><div class="container"><h1>${esc(page.title)}</h1></div></div><div class="page-content ${page.page_id==='schedule'?'programme-content':''}">${body}</div>`;
+ return `<div class="page-head"><div class="container"><h1>${esc(page.title)}</h1></div></div><div class="page-content ${page.page_id==='schedule'?'programme-content':''}">${page.intro?'<p>'+md(page.intro)+'</p>':''}${body}</div>`;
 }
 function render(){
  const requested=(location.hash.slice(1)||'home').split('?')[0];
@@ -262,7 +267,7 @@ function render(){
  if(route==='schedule')activeSchedule=params.get('view')||'programme';
  const page=visiblePages().find(p=>p.page_id===route);
  main.innerHTML=route==='home'?home():page?detail(page):`<div class="container loading"><h1>Page not found</h1><p><a href="#home">Return to the conference homepage</a></p></div>`;
- document.title=(page?page.title+' · ':'')+'GDN 2027 · Chengdu';
+ document.title=(page?page.title+' · ':'')+db.site.title+' · '+db.site.location;
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===route));
  document.querySelectorAll('nav details').forEach(d=>{d.classList.toggle('active',d.dataset.group===page?.menu_group);d.open=false;});
  $('#navigation').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
@@ -295,4 +300,19 @@ document.addEventListener('keydown',e=>{
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#navigation').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open));});
 $('#close-viewer').addEventListener('click',()=>$('#image-viewer').close());
 $('#image-viewer').addEventListener('click',e=>{if(e.target===$('#image-viewer'))$('#image-viewer').close();});
-Promise.all([fetch('static/data/conference.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Conference data unavailable');return r.json();}),fetch('static/data/program.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Programme data unavailable');return r.json();})]).then(([a,b])=>{db={...FIXED_CONFERENCE,...a,site:{...FIXED_CONFERENCE.site,program_pdf:a.settings.program_pdf}};program=b;nav();render();window.addEventListener('hashchange',render);}).catch(()=>{main.innerHTML='<div class="container loading"><h1>Conference information is temporarily unavailable</h1><p>Please reload this page, or contact <a href="mailto:gdn2027@gdnconference.org">the conference organizers</a>.</p><button class="btn" onclick="location.reload()">Reload page</button></div>';});
+async function loadPublicData(){
+ let lastError;
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const [a,b,c]=await Promise.all(['conference.json','program.json','content.json'].map(name=>fetch('static/data/'+name,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Conference data unavailable');return r.json();})));
+   if(!a.build_id||a.build_id!==b.build_id||a.build_id!==c.build_id)throw new Error('Data update in progress');
+   content=c;db={...FIXED_CONFERENCE,...a,pages:c.pages,site:{...FIXED_CONFERENCE.site,...a.site,program_pdf:a.settings.program_pdf}};program=b;
+   const bar=document.querySelectorAll('.topline .container>span');
+   if(bar[0])bar[0].textContent=db.site.full_title;
+   if(bar[1])bar[1].textContent=db.site.date_label+' · '+db.site.location;
+   nav();render();window.addEventListener('hashchange',render);return;
+  }catch(error){lastError=error;}
+ }
+ throw lastError;
+}
+loadPublicData().catch(()=>{main.innerHTML='<div class="container loading"><h1>Conference information is temporarily unavailable</h1><p>Please reload this page.</p><button class="btn" onclick="location.reload()">Reload page</button></div>';});
