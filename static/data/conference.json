@@ -482,15 +482,6 @@
   ],
   "dates": [
     {
-      "group": "Deadline for proposals for streams, sessions, and panels:",
-      "event": "Submission",
-      "date": "2026-11-14",
-      "previous_date": "",
-      "date_prefix": "",
-      "group_order": 1.0,
-      "order": 1.0
-    },
-    {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
       "event": "Submission",
       "date": "2027-01-31",
@@ -678,5 +669,5 @@
     }
   ],
   "news": [],
-  "build_id": "8b3a357efe96284c5f42"
+  "build_id": "994e80e5b744bdeae9b2"
 }
