@@ -484,7 +484,7 @@
     {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
       "event": "Submission",
-      "date": "2027-01-31",
+      "date": "2027-01-24",
       "previous_date": "",
       "date_prefix": "",
       "group_order": 2.0,
@@ -493,7 +493,7 @@
     {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
       "event": "Notifications to Authors",
-      "date": "2027-03-13",
+      "date": "2027-03-07",
       "previous_date": "",
       "date_prefix": "by",
       "group_order": 2.0,
@@ -501,26 +501,8 @@
     },
     {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
-      "event": "Revisions due",
-      "date": "2027-03-31",
-      "previous_date": "",
-      "date_prefix": "",
-      "group_order": 2.0,
-      "order": 3.0
-    },
-    {
-      "group": "Deadline for Springer LNBIP Conference Proceedings:",
-      "event": "Final decisions",
-      "date": "2027-04-07",
-      "previous_date": "",
-      "date_prefix": "",
-      "group_order": 2.0,
-      "order": 4.0
-    },
-    {
-      "group": "Deadline for Springer LNBIP Conference Proceedings:",
       "event": "Camera-ready versions (strictly following the formatting rules)",
-      "date": "2027-04-17",
+      "date": "2027-03-28",
       "previous_date": "",
       "date_prefix": "",
       "group_order": 2.0,
@@ -529,7 +511,7 @@
     {
       "group": "Deadline for Local Conference Proceedings:",
       "event": "Submission",
-      "date": "2027-03-15",
+      "date": "2027-02-21",
       "previous_date": "",
       "date_prefix": "",
       "group_order": 3.0,
@@ -538,7 +520,7 @@
     {
       "group": "Deadline for Local Conference Proceedings:",
       "event": "Notifications to Authors",
-      "date": "2027-04-19",
+      "date": "2027-03-07",
       "previous_date": "",
       "date_prefix": "by",
       "group_order": 3.0,
@@ -547,7 +529,7 @@
     {
       "group": "Deadline for Doctoral Consortium:",
       "event": "Submission",
-      "date": "2027-03-15",
+      "date": "2027-03-14",
       "previous_date": "",
       "date_prefix": "",
       "group_order": 4.0,
@@ -669,5 +651,5 @@
     }
   ],
   "news": [],
-  "build_id": "994e80e5b744bdeae9b2"
+  "build_id": "f14a8a38db1fd56bf565"
 }
