@@ -10,11 +10,10 @@
 .announcement-site .hero-meta small{display:block}
 .announcement-site .hero-title-line{font-size:clamp(32px,5vw,59px)}
 .announcement-site .hero-prefix{display:block;font-size:24px;font-weight:400;margin-bottom:12px;letter-spacing:0}
-.announcement-eyebrow{font-size:14px;letter-spacing:1.5px;font-weight:600;margin:0 0 22px;color:#f4d5db}
-.preliminary-notice{border-left:5px solid var(--red);background:#f5f7fa;padding:30px 35px;max-width:1100px}
-.preliminary-notice h2{margin:10px 0 16px!important;border:0!important;padding:0!important;font-size:29px}
-.preliminary-notice p{margin:0 0 14px;font-size:17px;line-height:1.85}
-.preliminary-notice p:last-child{margin-bottom:0}
+.conference-notice{border-left:5px solid var(--red);background:#f5f7fa;padding:30px 35px;max-width:1100px}
+.conference-notice h2{margin:10px 0 16px!important;border:0!important;padding:0!important;font-size:29px}
+.conference-notice p{margin:0 0 14px;font-size:17px;line-height:1.85}
+.conference-notice p:last-child{margin-bottom:0}
 .home-welcome{max-width:850px;margin-top:clamp(30px,4vw,52px)}
 .home-welcome p:last-child{margin-bottom:0}
 .preliminary-copy{max-width:1100px;font-size:17px;line-height:1.85}
@@ -31,6 +30,6 @@
 .contact-card h2{border:0!important;padding:0!important;margin:12px 0 18px!important;font-size:29px!important}.contact-card dl{margin:25px 0 28px}.contact-card dt{font-size:15px;color:var(--muted)}
 .contact-card dd{margin:7px 0 0}.contact-email{font-size:clamp(19px,3vw,28px);font-weight:600;color:var(--ink);overflow-wrap:anywhere;user-select:all}
 .announcement-site a{text-decoration:none}.announcement-site footer .wordmark span{color:#df7e8e}
-@media(max-width:760px){.announcement-site .masthead{align-items:center}.announcement-site .hero-inner{padding-block:32px 28px}.announcement-site .hero-prefix{font-size:18px}.preliminary-notice{padding:24px 22px}.preliminary-notice h2{font-size:25px}.topic-grid{grid-template-columns:1fr}.contact-card{padding:24px}.announcement-site nav{gap:0}}
+@media(max-width:760px){.announcement-site .masthead{align-items:center}.announcement-site .hero-inner{padding-block:32px 28px}.announcement-site .hero-prefix{font-size:18px}.conference-notice{padding:24px 22px}.conference-notice h2{font-size:25px}.topic-grid{grid-template-columns:1fr}.contact-card{padding:24px}.announcement-site nav{gap:0}}
 @media print{.announcement-site .site-header,.announcement-site .topline,.announcement-site footer{display:none}.announcement-view[hidden]{display:none!important}.topic-grid{grid-template-columns:1fr 1fr}.hero{min-height:auto}}
 .announcement-site .topline .container>span:first-child{display:block}

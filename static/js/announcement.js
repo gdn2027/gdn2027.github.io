@@ -3,6 +3,7 @@
  const main=document.getElementById('main'),nav=document.getElementById('navigation'),menu=document.getElementById('menu-toggle');
  const views=[...main.querySelectorAll('[data-view]')],routes=new Set(views.map(v=>v.dataset.view));
  const routeAliases=new Map([['overview','home'],['about','scope']]);
+ const siteTitle=document.title;
  function render(){
   const requested=location.hash.slice(1).split('?')[0]||'home';
   const destination=routeAliases.get(requested)??requested;
@@ -18,7 +19,7 @@
   });
   nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
   const heading=views.find(v=>!v.hidden).querySelector('h1');
-  document.title=(route==='home'?'Preliminary Announcement':heading.textContent.trim())+' · GDN 2027';
+  document.title=route==='home'?siteTitle:`${heading.textContent.trim()} · ${siteTitle}`;
   window.scrollTo({top:0,behavior:'instant'});
  }
  menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open'))));

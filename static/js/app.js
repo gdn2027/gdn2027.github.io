@@ -210,8 +210,8 @@ function programmeHtml(date){
  }).join('')}</div></div>`).join('');
 }
 function programme(){
- if(!isProgramPublished())return pending('Programme to be announced','The detailed GDN 2027 programme for 6–9 June will be published here. All times will use Chengdu local time (UTC+8).');
  const days=[...new Set(program.sessions.filter(s=>s.type!=='social').map(s=>s.date))].sort();
+ if(!isProgramPublished()||!days.length)return pending('Programme to be announced','The detailed GDN 2027 programme for 6–9 June will be published here. All times will use Chengdu local time (UTC+8).');
  if(!days.includes(activeDay))activeDay=days[0];
  return `<div class="programme-actions"><p>All times are local to Chengdu (${esc(db.settings.timezone_label)}).${program.updated?`<br><span>Programme updated ${dateLabel(program.updated)}</span>`:''}</p>${pdfLink()}</div><div class="day-tabs" role="tablist" aria-label="Programme day">${days.map(d=>`<button role="tab" id="day-${d}" aria-selected="${d===activeDay}" aria-controls="day-programme" tabindex="${d===activeDay?'0':'-1'}" data-day="${d}"><span>${dayLabel(d).short}</span><strong>${dayLabel(d).long}</strong></button>`).join('')}</div><div class="program-legend"><span class="legend-keynote">Invited talks & plenaries</span><span class="legend-session">Parallel sessions</span><span class="legend-doctoral">Doctoral consortium</span><span class="legend-break">Breaks & meetings</span></div><div id="day-programme" role="tabpanel" aria-labelledby="day-${activeDay}">${programmeHtml(activeDay)}</div><details class="programme-info"><summary>Venue & session access</summary><div>${templateHtml('schedule-programme-info')}</div></details>`;
 }

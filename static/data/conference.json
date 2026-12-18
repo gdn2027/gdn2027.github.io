@@ -16,8 +16,8 @@
     "program_updated": "",
     "timezone": "Asia/Shanghai",
     "timezone_label": "China Standard Time · UTC+8",
-    "early_bird_until": "2027-04-30",
-    "regular_until": "2027-05-30",
+    "early_bird_until": "",
+    "regular_until": "",
     "currency": "CNY"
   },
   "speakers": [
@@ -31,7 +31,8 @@
       "position": "Professor of Computer Science\nFaculty of Exact Sciences\nDepartment of Computer Science\nBar-Ilan University, Ramat Gan, Israel",
       "award": "",
       "abstract": "The rapid advancement of intelligent systems—ranging from large language models (LLMs) to autonomous drones and robots—has unlocked remarkable capabilities while introducing new challenges for human interaction and coordination. As these systems grow in autonomy and complexity, humans may find it increasingly difficult to collaborate effectively or maintain situational awareness.\n\nTo address these challenges, intelligent advising agents can support decision-making and reduce cognitive load by providing guidance and explanations that help users assess when and how to act on AI-generated advice. Our overarching goal is to ensure that **AI + Human > max(AI, Human)**—that is, the combined intelligence of humans and machines should surpass the performance of either working alone.\n\nThis presentation explores the key challenges of human collaboration with intelligent systems and introduces methods that enable LLM-based agents to coordinate more effectively with people. These approaches aim to establish shared reference points for understanding, foster goal alignment, and promote adaptive interaction. Ultimately, we outline strategies for developing assisting agents that enhance human performance, trust, and satisfaction within human–AI–robot teams.",
-      "bio": "Sarit Kraus is a Professor of Computer Science and Head of the Artificial Intelligence research at Bar-Ilan University. Her research focuses on intelligent agents and multi-agent systems that integrate machine learning (including LLMs) with optimization, logic, and game theory. She develops agents capable of interacting and negotiating effectively with people and robots.\n\nShe has received many honors, including the IJCAI Computers and Thought and Research Excellence Awards, ACM SIGART and Athena Lecturer Awards, the EMET Prize, and two IFAAMAS Influential Paper Awards. A Fellow of ACM, AAAI, and EurAI, she also received an ERC Advanced Grant and a commendation from Los Angeles city for the ARMOR system.\n\nKraus has published over 400 papers, co-authored five books, was IJCAI-2019 program chair and was elected as IJCAI-2027 conference chair. She is an elected member of the Israel Academy of Sciences and Humanities."
+      "bio": "Sarit Kraus is a Professor of Computer Science and Head of the Artificial Intelligence research at Bar-Ilan University. Her research focuses on intelligent agents and multi-agent systems that integrate machine learning (including LLMs) with optimization, logic, and game theory. She develops agents capable of interacting and negotiating effectively with people and robots.\n\nShe has received many honors, including the IJCAI Computers and Thought and Research Excellence Awards, ACM SIGART and Athena Lecturer Awards, the EMET Prize, and two IFAAMAS Influential Paper Awards. A Fellow of ACM, AAAI, and EurAI, she also received an ERC Advanced Grant and a commendation from Los Angeles city for the ARMOR system.\n\nKraus has published over 400 papers, co-authored five books, was IJCAI-2019 program chair and was elected as IJCAI-2027 conference chair. She is an elected member of the Israel Academy of Sciences and Humanities.",
+      "status": "published"
     },
     {
       "speaker_id": "milosz-kadzinski",
@@ -43,7 +44,8 @@
       "position": "Assoc. Professor of Computer Science\nInstitute of Computing Science\nFaculty of Computing and Telecommunications\nPoznan University of Technology, Poznan, Poland",
       "award": "",
       "abstract": "The presentation will address the potential of the Dominance-based Rough Set Approach (DRSA) for group decision aiding. We will build on two real-world case studies from the energy sector that illustrate how the method can be adapted to different kinds of collective decision contexts. This perspective is particularly meaningful in Poland – the venue of this year’s GDN conference, where rough set theory originated and where its dominance-based developments have opened an important line of research in preference learning, explanation, and recommendation under multiple criteria.\n\nThe first case study concerns the assessment of energy technologies by a large international panel of experts representing different countries, backgrounds, and areas of competence. In such a setting, the central challenge is not only the multiplicity of criteria, but also the diversity and partiality of expertise: not every expert can credibly evaluate every option, and yet the final recommendation must be transparent and collectively meaningful. The presentation will show how DRSA can be extended to learn from partial judgments provided on a carefully selected reference set, how individual rule-based models can be preserved rather than averaged away, and how these models can be aggregated into an interpretable group recommendation that makes both consensus and disagreement visible.\n\nThe second case study concerns the acceptance of wind energy technologies and examines how DRSA can support the analysis of evaluations expressed by a large group of stakeholders. Here, the problem is not to identify a single “best” option, but to understand the structure of support, hesitation, and opposition in a socially sensitive decision context. The presentation will show how DRSA can be adapted to explain collective patterns of acceptance, reveal the main drivers of attitudes, and generate decision-relevant insights without sacrificing interpretability.\n\nTaken together, the two studies suggest that DRSA offers more than a classification tool for ordered decision problems. It provides a coherent framework for handling heterogeneous viewpoints, incomplete and unevenly distributed knowledge, and the need for explanation in collective settings. The broader argument of the presentation will be that DRSA is especially well-suited to group decision aiding whenever legitimacy depends not only on the quality of the recommendation, but also on the transparency of the path leading to it.",
-      "bio": "Miłosz Kadziński is an Associate Professor at Poznan University of Technology. He is the head of the Institute of Computing Science and the Laboratory of Intelligent Decision Support Systems. He has been awarded scientific prizes by EURO, the International Society on MCDM, the INFORMS MCDM Section, the Polish Academy of Sciences, and the Ministry of Science. He acts as the coordinator of the EURO Working Group on MCDA and president-elect of the INFORMS MCDM Section. His primary research interests include preference learning, robustness analysis, and strengthening the interfaces between MCDA and other sub-disciplines of algorithmic decision theory, such as interactive and evolutionary multiple objective optimization, data envelopment analysis, machine learning, and group decision. He has published more than 110 papers in premier international journals, including European Journal of Operational Research, Omega, Decision Support Systems, INFORMS Journal on Computing, Group Decision and Negotiation, Information Sciences, and Information Fusion."
+      "bio": "Miłosz Kadziński is an Associate Professor at Poznan University of Technology. He is the head of the Institute of Computing Science and the Laboratory of Intelligent Decision Support Systems. He has been awarded scientific prizes by EURO, the International Society on MCDM, the INFORMS MCDM Section, the Polish Academy of Sciences, and the Ministry of Science. He acts as the coordinator of the EURO Working Group on MCDA and president-elect of the INFORMS MCDM Section. His primary research interests include preference learning, robustness analysis, and strengthening the interfaces between MCDA and other sub-disciplines of algorithmic decision theory, such as interactive and evolutionary multiple objective optimization, data envelopment analysis, machine learning, and group decision. He has published more than 110 papers in premier international journals, including European Journal of Operational Research, Omega, Decision Support Systems, INFORMS Journal on Computing, Group Decision and Negotiation, Information Sciences, and Information Fusion.",
+      "status": "published"
     },
     {
       "speaker_id": "roman-slowinski",
@@ -55,7 +57,8 @@
       "position": "Institute of Computing Science, \nPoznań University of Technology \n& Systems Research Institute of the Polish Academy of Sciences",
       "award": "",
       "abstract": "Decision problems are inherently multidimensional. This multidimensionality has three main sources: (i) multiple decision makers, or voters; (ii) multiple evaluation criteria, or objectives; and (iii) multiple uncertain states of the world, leading to risky outcomes, such as gains or losses. In the mid-twentieth century, these three sources gave rise to three major subdisciplines of decision theory: (i) social choice and group decision making, (ii) multiple criteria decision analysis and multiobjective optimization, and (iii) decision making under risk and uncertainty.\n\nIn the multidimensional decision problems studied within these subdisciplines, the only objective information stemming from the problem statement is a dominance relation in the set of possible alternatives, such as actions, solutions, candidates, acts, or investments. This dominance relation is a partial order: it is transitive but incomplete. As a result, it does not generally allow one to choose the best alternative, assign alternatives to predefined ordered classes, or rank them from best to worst.\n\nTo make alternatives more comparable, one needs to aggregate the multiple dimensions into a preference model richer than the dominance relation. Since these dimensions are usually conflicting, such aggregation should involve the decision makers’ preferences, expressed through subjective preference information. This talk offers a short personal synthesis of constructive preference learning from subjective preference information [1]. \nWe focus on indirect holistic preference information expressed in terms of decision examples provided by decision makers, rather than on the direct elicitation of preference model parameters. The rest of the presentation is concerned mainly with Multiple Criteria Decision Aiding [2].\n\nDecision examples processed through ordinal regression usually do not lead to a unique preference model. For this reason, robust ordinal regression was proposed to account for all instances of an employed preference model that are compatible with the decision examples. Since robust ordinal regression is already fairly well known, we focus instead on a new methodology of preference modeling based on an extended preference structure defined by a new seven-valued logic [3].\n\nWithin this framework, we propose procedures for aggregating multiple criteria while accounting for a plurality of perspectives and for indeterminacy in the parameters of the employed preference models. This leads to a mixture of true, false, and unknown preference information. This information is then used to construct a seven-valued preference relation and to formulate robust recommendations based on multiple value functions, outranking models, or if–then decision rules with a specially adapted syntax. These models represent the preferences of a single decision maker or multiple decision makers more faithfully than traditional approaches. Since the construction may be sensitive to small changes in model parameters, we also propose a fuzzy extension of the seven-valued preference system, enabling smooth transitions between preference values and avoiding edge effects. The presentation is illustrated with instructive examples.\n\nReferences\n\n- [1]. Hüllermeier, E., Słowiński, R.: Preference learning and multiple criteria decision aiding: differences, commonalities, and synergies. *4OR – A Quarterly Journal of Operations Research*, Part I: 22 (2024) 179–209, [https://doi.org/10.1007/s10288-023-00560-6](https://doi.org/10.1007/s10288-023-00560-6), Part II: 22 (2024) 313-349, [https://doi.org/10.1007/s10288-023-00561-5](https://doi.org/10.1007/s10288-023-00561-5).\n- [2]. Greco, S., Słowiński, R., Wallenius, J.: Fifty years of multiple criteria decision analysis: From classical methods to robust ordinal regression. *European Journal of Operational Research*, 323 (2025) 351-377, [https://doi.org/10.1016/j.ejor.2024.07.038](https://doi.org/10.1016/j.ejor.2024.07.038).\n- [3]. Greco, S., Słowiński, R.: Preference representation in multiple criteria decision aiding with seven-valued logic. 2025, submitted.",
-      "bio": "Roman Słowiński is a Professor and Founding Chair of the Laboratory of Intelligent Decision Support Systems at Poznań University of Technology. As a full member of the Polish Academy of Sciences, he was its Vice-President in 2019–2022. In his research, he combines Operational Research and Artificial Intelligence for Decision Aiding. He is a recipient of the EURO Gold Medal and an Officer of the Academic Palms of France. He has been awarded the title of Doctor Honoris Causa by six universities worldwide, including Université Paris Dauphine. He is a laureate of the 2005 Prize of the Foundation for Polish Science, the 2020 Scientific Award of the Prime Minister of Poland, the 2023 Humboldt Research Award (Germany), and the 2027 Jiangsu Friendship Award for foreign experts (China). He is also a member of Academia Europaea and the Accademia delle Scienze in Bologna (Italy), and a Fellow of IEEE, INFORMS, IFIP, IFORS, AAIA, IRSS, IAITQM, CORE, and AIIA. Since 1999, he has been a coordinating Editor-in-Chief of the *European Journal of Operational Research* (Elsevier). His Google Scholar h-index is over 100.\n\nGoogle Scholar: [https://scholar.google.com/citations?hl=en&user=yCX-JrQAAAAJ](https://scholar.google.com/citations?hl=en&user=yCX-JrQAAAAJ)\n\nPersonal www site: [https://fcds.cs.put.poznan.pl/IDSS/rslowinski/cv_en.htm](https://fcds.cs.put.poznan.pl/IDSS/rslowinski/cv_en.htm)"
+      "bio": "Roman Słowiński is a Professor and Founding Chair of the Laboratory of Intelligent Decision Support Systems at Poznań University of Technology. As a full member of the Polish Academy of Sciences, he was its Vice-President in 2019–2022. In his research, he combines Operational Research and Artificial Intelligence for Decision Aiding. He is a recipient of the EURO Gold Medal and an Officer of the Academic Palms of France. He has been awarded the title of Doctor Honoris Causa by six universities worldwide, including Université Paris Dauphine. He is a laureate of the 2005 Prize of the Foundation for Polish Science, the 2020 Scientific Award of the Prime Minister of Poland, the 2023 Humboldt Research Award (Germany), and the 2027 Jiangsu Friendship Award for foreign experts (China). He is also a member of Academia Europaea and the Accademia delle Scienze in Bologna (Italy), and a Fellow of IEEE, INFORMS, IFIP, IFORS, AAIA, IRSS, IAITQM, CORE, and AIIA. Since 1999, he has been a coordinating Editor-in-Chief of the *European Journal of Operational Research* (Elsevier). His Google Scholar h-index is over 100.\n\nGoogle Scholar: [https://scholar.google.com/citations?hl=en&user=yCX-JrQAAAAJ](https://scholar.google.com/citations?hl=en&user=yCX-JrQAAAAJ)\n\nPersonal www site: [https://fcds.cs.put.poznan.pl/IDSS/rslowinski/cv_en.htm](https://fcds.cs.put.poznan.pl/IDSS/rslowinski/cv_en.htm)",
+      "status": "published"
     }
   ],
   "committees": [
@@ -64,420 +67,480 @@
       "name": "Liping Fang",
       "affiliation": "Toronto Metropolitan University, Canada",
       "group_order": 1.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Honorary Chairs",
       "name": "Pascale Zaraté",
       "affiliation": "Toulouse Capitole University, France",
       "group_order": 1.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "General Chairs",
       "name": "Tomasz Wachowicz",
       "affiliation": "University of Economics in Katowice, Poland",
       "group_order": 2.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "General Chairs",
       "name": "Danielle Costa Morais",
       "affiliation": "Federal University of Pernambuco, Brazil",
       "group_order": 2.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Program Chairs",
       "name": "Marek Szopa",
       "affiliation": "University of Economics in Katowice, Poland",
       "group_order": 3.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Program Chairs",
       "name": "Ginger Ke",
       "affiliation": "Memorial University of Newfoundland, Canada",
       "group_order": 3.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Adiel Teixeira de Almeida",
       "affiliation": "Federal University of Pernambuco, Brazil",
       "group_order": 4.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Alberto Franco",
       "affiliation": "University of Bristol Business School, UK",
       "group_order": 4.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Bo Yu",
       "affiliation": "Dalhousie University, Canada",
       "group_order": 4.0,
-      "order": 3.0
+      "order": 3.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Bogumił Kamiński",
       "affiliation": "Warsaw School of Economics, Poland",
       "group_order": 4.0,
-      "order": 4.0
+      "order": 4.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Carolina Lino Martins",
       "affiliation": "Federal University of Mato Grosso do Sul, Brazil",
       "group_order": 4.0,
-      "order": 5.0
+      "order": 5.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Colin Eden",
       "affiliation": "Strathclyde University, UK",
       "group_order": 4.0,
-      "order": 6.0
+      "order": 6.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Danielle Costa Morais",
       "affiliation": "Federal University of Pernambuco, Brazil",
       "group_order": 4.0,
-      "order": 7.0
+      "order": 7.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Dorota Górecka",
       "affiliation": "Nicolaus Copernicus University in Toruń, Poland",
       "group_order": 4.0,
-      "order": 8.0
+      "order": 8.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Eduarda Frej",
       "affiliation": "Federal University of Pernambuco, Brazil",
       "group_order": 4.0,
-      "order": 9.0
+      "order": 9.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Ewa Roszkowska",
       "affiliation": "Bialystok University of Technology, Poland",
       "group_order": 4.0,
-      "order": 10.0
+      "order": 10.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Fran Ackermann",
       "affiliation": "Curtin University, Australia",
       "group_order": 4.0,
-      "order": 11.0
+      "order": 11.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Fuad Aleskerov",
       "affiliation": "HSE University, Russia",
       "group_order": 4.0,
-      "order": 12.0
+      "order": 12.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Ginger Ke",
       "affiliation": "Memorial University of Newfoundland, Canada",
       "group_order": 4.0,
-      "order": 13.0
+      "order": 13.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "G.J. de Vreede",
       "affiliation": "Stevens Institute of Technology, USA",
       "group_order": 4.0,
-      "order": 14.0
+      "order": 14.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Haiyan Xu",
       "affiliation": "University of Aeronautics and Astronautics, China",
       "group_order": 4.0,
-      "order": 15.0
+      "order": 15.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Hannu Nurmi",
       "affiliation": "University of Turku, Finland",
       "group_order": 4.0,
-      "order": 16.0
+      "order": 16.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "José María Moreno-Jiménez",
       "affiliation": "University of Zaragoza, Spain",
       "group_order": 4.0,
-      "order": 17.0
+      "order": 17.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Katia Sycara",
       "affiliation": "Carnegie Mellon University, USA",
       "group_order": 4.0,
-      "order": 18.0
+      "order": 18.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Keith Hipel",
       "affiliation": "University of Waterloo, Canada",
       "group_order": 4.0,
-      "order": 19.0
+      "order": 19.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Kevin Li",
       "affiliation": "University of Windsor, Canada",
       "group_order": 4.0,
-      "order": 20.0
+      "order": 20.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Liping Fang",
       "affiliation": "Toronto Metropolitan University, Canada",
       "group_order": 4.0,
-      "order": 21.0
+      "order": 21.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Luis Dias",
       "affiliation": "University of Coimbra, Portugal",
       "group_order": 4.0,
-      "order": 22.0
+      "order": 22.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Maisa Mendonça Silva",
       "affiliation": "Federal University of Pernambuco, Brazil",
       "group_order": 4.0,
-      "order": 23.0
+      "order": 23.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Marc Kilgour Wilfrid Laurier University",
       "affiliation": "Canada",
       "group_order": 4.0,
-      "order": 24.0
+      "order": 24.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Mareike Schoop",
       "affiliation": "University of Hohenheim, Germany",
       "group_order": 4.0,
-      "order": 25.0
+      "order": 25.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Maria Teresa Escobar",
       "affiliation": "Universidad de Zaragoza, Spain",
       "group_order": 4.0,
-      "order": 26.0
+      "order": 26.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Masahide Horita",
       "affiliation": "University of Tokyo, Japan",
       "group_order": 4.0,
-      "order": 27.0
+      "order": 27.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Michael Filzmoser",
       "affiliation": "TU Wien, Austria",
       "group_order": 4.0,
-      "order": 28.0
+      "order": 28.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Muhammed-Fatih Kaya",
       "affiliation": "University of Hohenheim, Germany",
       "group_order": 4.0,
-      "order": 29.0
+      "order": 29.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Nikolaos Matsatsinis",
       "affiliation": "Technical University of Crete, Greece",
       "group_order": 4.0,
-      "order": 30.0
+      "order": 30.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Pascale Zaraté",
       "affiliation": "Université Toulouse 1 Capitole, France",
       "group_order": 4.0,
-      "order": 31.0
+      "order": 31.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Przemyslaw Szufel",
       "affiliation": "Warsaw School of Economics, Poland",
       "group_order": 4.0,
-      "order": 32.0
+      "order": 32.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Raimo Hämäläinen",
       "affiliation": "Aalto University, Finnland",
       "group_order": 4.0,
-      "order": 33.0
+      "order": 33.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Rudolf Vetschera",
       "affiliation": "University of Vienna, Austria",
       "group_order": 4.0,
-      "order": 34.0
+      "order": 34.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Sabine Köszegi",
       "affiliation": "TU Wien, Austria",
       "group_order": 4.0,
-      "order": 35.0
+      "order": 35.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Shawei He",
       "affiliation": "Nanjing University of Aeronautics and Astronautics, China",
       "group_order": 4.0,
-      "order": 36.0
+      "order": 36.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "ShiKui Wu",
       "affiliation": "Lakehead University, Canada",
       "group_order": 4.0,
-      "order": 37.0
+      "order": 37.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Shinan Zhao",
       "affiliation": "Jiangsu University of Science and Technology, China",
       "group_order": 4.0,
-      "order": 38.0
+      "order": 38.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Tomasz Szapiro",
       "affiliation": "Warsaw School of Economics, Poland",
       "group_order": 4.0,
-      "order": 39.0
+      "order": 39.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Tomasz Wachowicz",
       "affiliation": "University of Economics in Katowice, Poland",
       "group_order": 4.0,
-      "order": 40.0
+      "order": 40.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Tung X. Bui",
       "affiliation": "University of Hawaii, USA",
       "group_order": 4.0,
-      "order": 41.0
+      "order": 41.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Yufei Yuan",
       "affiliation": "McMaster University, Canada",
       "group_order": 4.0,
-      "order": 42.0
+      "order": 42.0,
+      "status": "published"
     },
     {
       "group": "Program Committee",
       "name": "Zhen Zhang",
       "affiliation": "Dalian University of Technology, China",
       "group_order": 4.0,
-      "order": 43.0
+      "order": 43.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Tomasz Wachowicz",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Marek Szopa",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Maciej Nowak",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 3.0
+      "order": 3.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Tadeusz Trzaskalik",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 4.0
+      "order": 4.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Ewa Michalska",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 5.0
+      "order": 5.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Jerzy Michnik",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 6.0
+      "order": 6.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Krzysztof Targiel",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 7.0
+      "order": 7.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Renata Dudzińska-Baryła",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 8.0
+      "order": 8.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Anna Gorczyca-Goraj",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 9.0
+      "order": 9.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Krzysztof Grzanka",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 10.0
+      "order": 10.0,
+      "status": "published"
     },
     {
       "group": "Local Program and Organizing Committee",
       "name": "Sławomir Jarek",
       "affiliation": "",
       "group_order": 5.0,
-      "order": 11.0
+      "order": 11.0,
+      "status": "published"
     }
   ],
   "dates": [
@@ -488,7 +551,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 2.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
@@ -497,7 +561,8 @@
       "previous_date": "",
       "date_prefix": "by",
       "group_order": 2.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Deadline for Springer LNBIP Conference Proceedings:",
@@ -506,7 +571,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 2.0,
-      "order": 5.0
+      "order": 5.0,
+      "status": "published"
     },
     {
       "group": "Deadline for Local Conference Proceedings:",
@@ -515,7 +581,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 3.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Deadline for Local Conference Proceedings:",
@@ -524,7 +591,8 @@
       "previous_date": "",
       "date_prefix": "by",
       "group_order": 3.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "group": "Deadline for Doctoral Consortium:",
@@ -533,25 +601,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 4.0,
-      "order": 1.0
-    },
-    {
-      "group": "Registration",
-      "event": "Early-bird registration / author registration",
-      "date": "2027-04-30",
-      "previous_date": "",
-      "date_prefix": "",
-      "group_order": 5.0,
-      "order": 1.0
-    },
-    {
-      "group": "Registration",
-      "event": "Regular registration",
-      "date": "2027-05-30",
-      "previous_date": "",
-      "date_prefix": "",
-      "group_order": 5.0,
-      "order": 2.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Conference",
@@ -560,7 +611,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 6.0,
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "group": "Conference",
@@ -569,7 +621,8 @@
       "previous_date": "",
       "date_prefix": "",
       "group_order": 6.0,
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     }
   ],
   "fees": [],
@@ -587,7 +640,8 @@
       "booking_url": "https://uk.trip.com/hotels/chengdu-hotel-detail-118280723/atour-hotel-sichuan-university-wangjiang-campus-metro-station-jiu-yan-bridge-chengdu/",
       "rate_note": "Conference rate and room block to be announced. Check availability for 6–9 June 2027.",
       "note": "Four-star platform category reported by Trip.com. Please confirm the campus entry route before departure.",
-      "order": 1.0
+      "order": 1.0,
+      "status": "published"
     },
     {
       "hotel_id": "mercure-jiuyanqiao",
@@ -602,7 +656,8 @@
       "booking_url": "https://all.accor.com/hotel/B7D4/index.en.shtml",
       "rate_note": "Conference rate and room block to be announced. Check availability for 6–9 June 2027.",
       "note": "Accor lists this property as four stars. The street address follows the Chinese-language hotel listing.",
-      "order": 2.0
+      "order": 2.0,
+      "status": "published"
     },
     {
       "hotel_id": "hanwen-hejiangting",
@@ -617,7 +672,8 @@
       "booking_url": "https://www.trip.com/hotels/chengdu-hotel-detail-397159/hejiangting-hanwen-hotel/",
       "rate_note": "Conference rate and room block to be announced. Check availability for 6–9 June 2027.",
       "note": "Four-star platform category reported by Trip.com.",
-      "order": 3.0
+      "order": 3.0,
+      "status": "published"
     },
     {
       "hotel_id": "atour-nijiaqiao",
@@ -632,7 +688,8 @@
       "booking_url": "https://www.priceline.com/hotel-deals/en-us/P5000471708/H168854804/atour-hotel-chengdu-consulate-road-wangjiang-campus-of-sichuan-university.ssp",
       "rate_note": "Conference rate and room block to be announced. Check availability for 6–9 June 2027.",
       "note": "Priceline reports a four-star category. Some booking sites use the earlier English name “Atour Hotel Chengdu Consulate Road Wangjiang Campus of Sichuan University”.",
-      "order": 4.0
+      "order": 4.0,
+      "status": "published"
     },
     {
       "hotel_id": "ibis-kehua",
@@ -647,9 +704,10 @@
       "booking_url": "https://all.accor.com/hotel/6450/index.en.shtml",
       "rate_note": "Conference rate and room block to be announced. Check availability for 6–9 June 2027.",
       "note": "Accor lists this property as three stars; included as a lower-budget alternative.",
-      "order": 5.0
+      "order": 5.0,
+      "status": "published"
     }
   ],
   "news": [],
-  "build_id": "249388a261174b9b8b95"
+  "build_id": "b3bbf9309a4d7c02b634"
 }
