@@ -281,101 +281,108 @@
     "home-hero": {
       "title": "",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": ""
     },
     "home-welcome": {
       "title": "",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<span class=\"eyebrow\">Welcome to Chengdu</span><h2>A meeting place for<br>ideas and collaboration.</h2><p><span style=\"color: var(--ink);\">The GDN conference series has brought researchers and practitioners together in cities including Glasgow, Toronto, Toulouse, Nanjing and Loughborough, with recent editions in Tokyo (2023), Porto (2024), Zaragoza (2025) and Katowice (2026). Continuing this tradition in Chengdu, participants will exchange advances in group decision and negotiation, discuss emerging methods and applications, and develop ideas through dialogue and constructive feedback.</span></p><p>A dedicated doctoral track gives students an opportunity to present work in progress and receive guidance from experienced researchers.</p><p>The conference venue in Chengdu is <strong>to be confirmed</strong>. Venue details and arrival instructions will be announced.</p>"
     },
     "home-visa": {
       "title": "Visa information",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<p>China now offers visa-free entry for up to 30 days to eligible ordinary passport holders from many countries, including France, Germany, Poland, Spain, Portugal, Austria, the Netherlands, the United Kingdom, Canada, Brazil, Japan, and Australia. This policy covers conference attendance. Participants requiring a visa are welcome to contact the organizing committee regarding invitation letters and supporting documentation. Please confirm your eligibility and the latest entry requirements with your nearest Chinese embassy or consulate before travelling.</p>"
     },
     "home-scope": {
       "title": "Conference scope",
       "subtitle": "Many perspectives. A shared conversation.",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<article class=\"scope-card\"><span class=\"scope-number\">01</span><h3>Methodological Foundations</h3><p>Methods for shared decisions and negotiation.</p></article><article class=\"scope-card\"><span class=\"scope-number\">02</span><h3>Theoretical Foundations</h3><p>Models of preferences, bargaining and conflict.</p></article><article class=\"scope-card\"><span class=\"scope-number\">03</span><h3>Technological Foundations</h3><p>Intelligent tools and decision support systems.</p></article><article class=\"scope-card\"><span class=\"scope-number\">04</span><h3>Behavioural Aspects</h3><p>People, communication and collective choice.</p></article><article class=\"scope-card\"><span class=\"scope-number\">05</span><h3>Systems Design and Use</h3><p>Designing support for collaboration.</p></article><article class=\"scope-card\"><span class=\"scope-number\">06</span><h3>Applications</h3><p>Research connected to real decisions.</p></article>"
     },
     "scope": {
       "title": "Scope",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "\n<p>The field of Group Decision and Negotiation focuses on decision processes with at least two participants and a common goal. Such processes are complex and self-organizing and constitute multi-participant, multi-criteria, ill-structured, dynamic, creative, and often evolutionary problems. Major approaches include</p><p>(1) information systems, in particular, negotiation support systems (NSSs) and group decision support systems (GDSs),</p><p>(2) cognitive and behavioural sciences as applied to group decision and negotiation,</p><p>(3) conflict analysis and resolution,</p><p>(4) applied game theory, experiment and social choice,</p><p>(5) artificial intelligence, and</p><p>(6) management science as it relates to group decision making and negotiation. Many research initiatives combine two or more of these approaches.</p><p>Group decisions and negotiations can be performed in an intra-organisational as well as an inter-organisational context. Both consist of complex processes, including preference elicitation, proposals and counter-proposals, preference adjustment, and choice. Communication and decision making are the two key process steps in Group Decision and Negotiation and thus require sophisticated support in many ways.</p><p>Application areas of Group Decision and Negotiation include intra-organisational and inter-organisational coordination (as in operations management and integrated design, production, finance, marketing and distribution functions, such as coordination of all phases of the life cycle of a product), computer-supported collaborative work and meetings, electronic negotiations including negotiating agents and negotiation support systems, labour-management negotiations, inter-organisational, intercultural negotiations, environmental negotiations, and many others. See the <em>Group Decision and Negotiation</em> journal for further illustrations of the scope of the GDN field.</p><h2 id=\"section-9\">Themes and areas of interest:</h2><h2 id=\"section-10\">Methodological &amp; Theoretical Foundations</h2><ul><li>Auction theory</li><li>Bargaining theory</li><li>Collaboration engineering</li><li>Conflict analysis and resolution</li><li>Design research in negotiation systems</li><li>Game theory</li><li>Multicriteria decision making</li><li>Decision and negotiation analysis</li><li>Social choice theory</li><li>Modelling and simulation using software agents</li><li>Machine learning</li></ul><h2 id=\"section-22\">Technological Foundations</h2><ul><li>Animation and visualization</li><li>Artificial intelligence methods in GDN</li><li>Distributed GDN technologies</li><li>E-negotiation platforms and systems</li><li>Multi-agent systems</li><li>Virtual worlds and environments for GDN</li><li>Collaborative Information Technologies</li></ul><h2 id=\"section-30\">Behavioral Aspects</h2><ul><li>Comparisons of auction and negotiation mechanisms</li><li>Creativity in GDN</li><li>Characteristics of cross-cultural and intracultural negotiation</li><li>Facilitation</li><li>Impact, adoption and evaluation of GDN technologies</li><li>Interaction of human and software agents</li><li>Experimental studies in GDN</li><li>Learning and teaching</li></ul><h2 id=\"section-39\">Applications</h2><ul><li>Business</li><li>Policy</li><li>Diplomacy and International Relationships</li><li>Education</li><li>Water and Natural Resources</li><li>Sustainability</li><li>Software engineering</li></ul><p>Research in Group Decision and Negotiation has continued to expand, and many new research directions have been proposed. At GDN conferences, we encourage researchers to present research in Group Decision and Negotiation even if (in fact, especially if) it does not fit into any of the above areas.</p>\n"
+    },
+    "committees": {
+      "title": "Committees",
+      "subtitle": "",
+      "date": "",
+      "show_records": 0,
+      "html": ""
     },
     "call-for-papers": {
       "title": "Preliminary Call for Papers",
       "subtitle": "",
-      "show_records": 1,
       "date": "",
+      "show_records": 1,
       "html": "<p>Dear Colleagues,</p>\n<p>The annual conference of the Group Decision and Negotiation (GDN) brings together researchers, practitioners, educators, consultants, and graduate students from around the world. It provides a forum for sharing research and exchanging ideas on all aspects of group decision and negotiation involving human and artificial intelligence agents.</p>\n<p>We welcome contributions on the theoretical, methodological, technological, and behavioural foundations of group decision and negotiation, as well as applications. The programme will include keynote presentations, thematic streams and sessions, a dedicated student track, and a doctoral consortium.</p>\n<p>Selected full papers will be published in Springer’s <a href=\"https://link.springer.com/series/7911\" target=\"_blank\" rel=\"noopener noreferrer\">Lecture Notes in Business Information Processing (LNBIP)</a>. Abstracts, extended abstracts, and full papers may also be submitted to the local proceedings, in which authors retain copyright. Selected papers will be considered for publication in the journal <em>Group Decision and Negotiation</em>. Eligible full papers presented at the conference will be considered for the GDN Springer Best Paper Awards and Best Student Paper Awards.</p>\n<p>For submission instructions and further information, please visit <a href=\"https://gdn2027.github.io\">https://gdnconference.org/gdn2027</a>.</p>"
     },
     "streams": {
       "title": "Streams",
       "subtitle": "",
-      "show_records": 1,
       "date": "",
+      "show_records": 1,
       "html": "\n\n\n"
     },
     "doctoral-consortium-2": {
       "title": "Doctoral Consortium",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<p>Researchers working toward a Ph.D. are invited to submit proposals for the Doctoral Consortium of the 27th Group Decision and Negotiation conference in Chengdu, China. This event will provide an opportunity for graduate students to explore their research interests in an interdisciplinary workshop, under the guidance of a panel of distinguished experts in the field.<br><br>The Doctoral Consortium will provide students with an opportunity to:<br><br>Present their research work in a relaxed and supportive environment<br>Receive feedback and suggestions from peers and experienced faculty members<br>Gain an overview of the breadth and depth of GDN applications and methodologies<br>Obtain insight into directions for GDN research taken by other doctoral candidates<br>Discuss concerns about research, supervision, the job market, and other issues and<br>Network with faculty, peers and future colleagues</p><h2 id=\"section-1\">Paper submission</h2><p>Follow the steps on the <a href=\"#paper-submission-2\">Paper Submission</a> page.<br>Please submit your Doctoral Consortium paper by <strong>14 March 2027</strong>.<br><strong>Select Doctoral Consortium as the conference stream.</strong><br><br><strong>Note:</strong> Papers submitted to the Doctoral Consortium are not eligible for the consideration for the Student Paper Award.</p><h2 id=\"section-3\">Requirements</h2><p>It is open only to doctoral students who have begun or are about to begin their doctoral dissertations;<br><br>Each student with an accepted paper at the Doctoral Consortium has to register and attend GDN 2027 (special student fee applies);<br><br>The student must present the paper. Allow 20 minutes for the presentation and 10 minutes for discussion.<br><br>Submissions will be judged mainly on relevance, originality, technical quality and clarity;<br><br>Paper format and length: 2 – 8 pages excluding references. <a href=\"static/documents/gdn2027-doctoral-consortium-template.doc\" download>Download the Doctoral Consortium Word template</a>.<br><br>The paper should include the following information: motivation including research aims and research questions, theoretical foundations, research approach, preliminary results (if applicable), an overview of schedule and indication of the current state.</p><h2 id=\"section-5\">Proceedings</h2><p>Accepted papers will be included in local proceedings and they will remain free of copyright.</p><h2 id=\"section-7\">Important Dates for the Doctoral Consortium</h2><p>Submission deadline: <strong>14 March 2027</strong>. See <a href=\"#important-dates-2\">Important Dates</a> for the full conference schedule.</p>\n"
     },
     "paper-submission-2": {
       "title": "Paper Submission",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<p><strong>All submissions are handled through the <a href=\"https://easychair.org/conferences/?conf=gdn2027\" target=\"_blank\" rel=\"noopener noreferrer\">EasyChair</a> conference management system</strong>.</p><p>To submit, follow the following steps:</p><ul><li>Prepare your paper according to the instructions given below and save it as a pdf file.</li><li>Log in to <a href=\"https://easychair.org/conferences/?conf=gdn2027\" target=\"_blank\" rel=\"noopener noreferrer\">EasyChair</a> using your account (or create one if you do not have it);</li><li>Select GDN 2027 in EasyChair and enter as an author.</li><li>Select New Submission and choose one of the specific conference streams relevant to your submission, or the GDN 2027 general stream called “General Topics in GDN” (The list of streams is given <a href=\"#streams\">here</a> and it will be displayed during the submission process), or Doctoral Consortium.</li></ul><h2 id=\"section-6\">Instructions for authors of full papers submitted for Springer LNBIP Conference Proceedings</h2><p><a href=\"http://www.springer.com/series/7911\" target=\"_blank\" rel=\"noopener noreferrer\">Lecture Notes in Business Information Processing</a><br><br>A full paper reports on completed research.<br><br>The paper is between 8 and 12 pages long excluding references.<br><br>Accepted papers will be published in Springer LNBIP proceedings.<br><br>Authors of papers not accepted for Springer LNBIP may be invited to have their papers considered for the conference proceedings.<br><br>Instructions for preparing a full paper in the Springer format can be found <a href=\"http://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>.<br><br><strong>Authors of accepted papers have to surrender copyright to Springer</strong>. Publication requires a signed agreement. Once the GDN 2027 agreement is released, send the signed form by email to &lt;<a href=\"mailto:gdn2027@gdnconference.org\">gdn2027@gdnconference.org</a>&gt;. The <a href=\"static/documents/springer-standard-license-to-publish.docx\" download>standard Springer licence form (Word)</a> is available for reference. One author may sign on behalf of all co-authors. In this case, the author signs and accepts the responsibility for releasing this material on behalf of any and all co-authors.<br><br>Authors must provide their <strong>final paper as a pdf file</strong> as well as <strong>all source files</strong> (Word file or LaTeX files with all associated style files, special fonts, references as Bbl files and eps files) send via email &lt;<a href=\"mailto:gdn2027@gdnconference.org\">gdn2027@gdnconference.org</a>&gt;.<br><br>At least one of the authors <strong>must</strong> <strong>be registered for the conference</strong> for the paper to be published in the proceedings.&nbsp;</p><h2 id=\"section-8\">Instructions for authors of Abstracts, Extended Abstracts and Full Papers for Local Proceedings</h2><p>Researchers decide what they submit: Abstracts, extended abstracts or full papers report either on completed research or research-in-progress.<br><br>The paper is 2 pages long for extended abstracts and between 8 and 10 pages long for full papers excluding references.<br><br>Accepted papers will be published in the conference proceedings.<br><br>In the Local Proceedings, the authors of accepted papers will retain the copyright of their papers. After the reviewing process, the authors could choose to replace their full paper in the Local Proceedings for abstract only. However, to be considered for the Conference Awards evaluation process, those papers should be available as full papers in the Local Proceedings, which will be available on the conference webpage under password protection and accessible only to conference participants.<br><br>Prepare submissions in Microsoft Word. <a href=\"static/documents/gdn2027_shortpaper_extended_abstract_template10.doc\" download>Download the GDN 2027 Local Proceedings Word template</a>.</p><h2 id=\"section-10\">Instructions for authors of Posters</h2><p>Posters should use the Poster GDN 2027 Template, which is set up to yield a 70 cm x 100 cm vertical poster. (Template coming soon). Printing of Posters for exhibition on the Conference Hall, will be at the responsibility of their own authors.<br><br>Abstracts of accepted posters will be published in GDN 2027 Conference Proceedings.</p>\n"
     },
     "important-dates-2": {
       "title": "Important Dates",
       "subtitle": "",
-      "show_records": 1,
       "date": "",
+      "show_records": 1,
       "html": ""
     },
     "contact": {
       "title": "Contact",
       "subtitle": "",
-      "show_records": 0,
       "date": "",
+      "show_records": 0,
       "html": "<span class=\"eyebrow\">GDN 2027</span><h2>Contact the organizing team</h2><p>For enquiries about the conference, streams and submissions, please contact the organizing team.</p>"
     },
     "cfp-springer": {
       "title": "Springer proceedings submission deadline",
       "subtitle": "",
-      "show_records": 0,
       "date": "2027-01-24",
+      "show_records": 0,
       "html": ""
     },
     "cfp-local": {
       "title": "Local proceedings submission deadline",
       "subtitle": "",
-      "show_records": 0,
       "date": "2027-02-21",
+      "show_records": 0,
       "html": ""
     },
     "cfp-doctoral": {
       "title": "Doctoral consortium submission deadline",
       "subtitle": "",
-      "show_records": 0,
       "date": "2027-03-14",
+      "show_records": 0,
       "html": ""
     }
   },
-  "build_id": "72998fe6718b5abef17a"
+  "build_id": "654674b897dc3c78d295"
 }
