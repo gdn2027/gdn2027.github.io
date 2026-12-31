@@ -7,7 +7,7 @@ const FIXED_CONFERENCE={
     "date_label": "6–9 June 2027",
     "location": "Chengdu, China",
     "email": "gdn2027@gdnconference.org",
-    "hero_image": "static/images/tourism/kuanzhai.jpg",
+    "hero_image": "static/images/home/panda-base.webp",
     "venue_image": "static/images/scu-wangjiang-gate.png",
     "venue_status": "pending"
   },
@@ -146,6 +146,26 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let content={templates:{}}, db, program, activeDay, activeSpeaker, activeSchedule='programme';
 const main=$('#main');
+const CHENGDU_PHOTOS = [
+ {file:'panda-base.webp', alt:'Two giant pandas eating bamboo at the Chengdu Panda Base', position:'center 6%'},
+ {file:'anshun-bridge.webp', alt:'Anshun Bridge over the Jin River at night', position:'center 53%'},
+ {file:'chengdu-skyline.webp', alt:'Chengdu’s skyline below the snow-capped mountains', position:'center 77%'},
+ {file:'sanxingdui-museum.webp', alt:'Exterior of the new Sanxingdui Museum in Guanghan', position:'center 43%'},
+ {file:'dujiangyan.webp', alt:'The Min River and Dujiangyan Irrigation System', position:'center 58%'},
+ {file:'jinli.webp', alt:'Traditional shops and red lanterns on Jinli Street', position:'center 50%'},
+ {file:'kuanzhai.webp', alt:'Shops and visitors in Chengdu’s Kuanzhai Alleys', position:'center 55%'},
+ {file:'peoples-park.webp', alt:'Visitors at an open-air teahouse in Chengdu’s People’s Park', position:'center 56%'},
+ {file:'sichuan-opera.webp', alt:'Sichuan opera performers on a Chengdu stage', position:'center 66%'},
+ {file:'sichuan-hotpot.webp', alt:'Sichuan hotpot with red chilli broth in Chengdu', position:'center 47%'},
+ {file:'sichuan-university.webp', alt:'North Gate of Sichuan University’s Wangjiang Campus', position:'center 24%'}
+].map(({file,...photo})=>({...photo,src:'static/images/home/'+file}));
+const HOME_LINKS = [
+ {pageId:'paper-submission-2', label:'Paper Submission', buttonClass:'btn'},
+ {pageId:'call-for-papers', label:'Call for Papers', buttonClass:'btn outline'}
+];
+const PHOTO_INTERVAL_MS=6000;
+let stopHomeCarousel;
+
 function safeUrl(value){
  const url=String(value||'').trim();
  return /^(https?:\/\/|mailto:|static\/|#)/i.test(url) ? url : '#';
@@ -180,18 +200,70 @@ function pending(title,body){return `<div class="coming-soon"><span class="statu
 function pdfLink(){return db.settings.program_pdf?`<a class="btn" ${linkAttrs(db.settings.program_pdf)}>Download programme PDF</a>`:'<p class="program-note">The programme PDF will be added when available.</p>';}
 function latestNews(){
  const rows=[...(db.news||[])].filter(n=>n.status==='published').sort((a,b)=>a.order-b.order);
- if(!rows.length)return '<aside class="welcome-news empty-news"><span class="eyebrow">Stay informed</span><h2>Latest news</h2><div class="news-empty-space" aria-hidden="true"></div></aside>';
- return `<aside class="welcome-news"><span class="eyebrow">Stay informed</span><h2>Latest news</h2>${rows.map(n=>`<article class="news-item">${n.date?`<time datetime="${esc(n.date)}">${dateLabel(n.date)}</time>`:''}<h3>${esc(n.title)}</h3><p>${md(n.summary)}</p>${n.url?`<a class="text-link" ${linkAttrs(n.url)}>Read more <span aria-hidden="true">→</span></a>`:''}</article>`).join('')}</aside>`;
+ if(!rows.length)return '';
+ return `<aside class="welcome-news"><h2>Latest news</h2>${rows.map(n=>`<article class="news-item">${n.date?`<time datetime="${esc(n.date)}">${dateLabel(n.date)}</time>`:''}<h3>${esc(n.title)}</h3><p>${md(n.summary)}</p>${n.url?`<a class="text-link" ${linkAttrs(n.url)}>Read more <span aria-hidden="true">→</span></a>`:''}</article>`).join('')}</aside>`;
+}
+function homeHero(site){
+ const preferred=safeUrl(site.hero_image);
+ const photos=CHENGDU_PHOTOS.filter(photo=>photo.src!==preferred);
+ if(preferred!=='#'){
+  const selected=CHENGDU_PHOTOS.find(photo=>photo.src===preferred);
+  photos.unshift(selected||{src:preferred,alt:'',position:'center'});
+ }
+ const publishedPages=visiblePages().filter(page=>page.content_status==='published');
+ const links=HOME_LINKS.filter(link=>publishedPages.some(page=>page.page_id===link.pageId));
+ return `<section class="container home-hero" aria-label="Conference information">
+  <div class="home-frame">
+   <div class="home-intro">
+    ${templateHtml('home-hero-heading')}
+    <div class="home-intro-details">
+     <div class="home-meta"><span>${esc(site.date_label)}</span><span>${esc(site.location)}</span></div>
+     ${links.length?`<div class="home-actions">${links.map(({pageId,label,buttonClass})=>`<a class="${buttonClass}" href="#${pageId}">${label}</a>`).join('')}</div>`:''}
+    </div>
+   </div>
+   <div class="home-carousel" role="group" aria-label="Chengdu photographs">
+    <div class="hero-photo-stage">
+     ${photos.map(({src,alt,position},i)=>`<img src="${esc(src)}" alt="${esc(alt)}" style="object-position:${position}" ${i===0?'class="current"':'aria-hidden="true"'} decoding="async" fetchpriority="${i===0?'high':'low'}">`).join('')}
+    </div>
+    <button class="hero-photo-arrow previous" type="button" data-photo-step="-1" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+    <button class="hero-photo-arrow next" type="button" data-photo-step="1" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+   </div>
+  </div>
+ </section>`;
+}
+function initHomeCarousel(){
+ const carousel=$('.home-carousel',main);
+ if(!carousel)return;
+ const photos=[...carousel.querySelectorAll('.hero-photo-stage img')];
+ if(photos.length<2)return;
+ const listeners=new AbortController();
+ const options={signal:listeners.signal};
+ let active=0, timer;
+
+ function schedule(){
+  clearTimeout(timer);
+  if(!document.hidden)timer=setTimeout(()=>advance(1),PHOTO_INTERVAL_MS);
+ }
+ function advance(step){
+  photos[active].classList.remove('current');
+  photos[active].setAttribute('aria-hidden','true');
+  active=(active+step+photos.length)%photos.length;
+  photos[active].classList.add('current');
+  photos[active].removeAttribute('aria-hidden');
+  schedule();
+ }
+ carousel.querySelectorAll('[data-photo-step]').forEach(button=>button.addEventListener('click',()=>{
+  advance(Number(button.dataset.photoStep));
+ },options));
+ document.addEventListener('visibilitychange',schedule,options);
+ schedule();
+ return ()=>{clearTimeout(timer);listeners.abort();};
 }
 function home(){
- const s=db.site,news=latestNews();
- const conferenceDays=[...new Set(program.sessions.filter(s=>s.type!=='social').map(s=>s.date))].sort();
- return `<section class="hero"><img src="${esc(s.hero_image)}" alt="Kuanzhai Alleys in Chengdu"><div class="container hero-inner">${templateHtml('home-hero-heading')}<div class="hero-meta"><span><strong>${esc(s.date_label)}</strong><small>Four days of research and exchange</small></span><span><strong>${esc(s.location)}</strong><small>Venue to be confirmed</small></span></div><div class="actions"><a class="btn" href="#call-for-papers">Call for papers</a><a class="btn light" href="#schedule">Conference programme</a><a class="btn outline" href="#hotel-information">Plan your stay</a></div></div></section>
- <div class="quickbar"><div class="container quick-grid"><a href="#call-for-papers"><small>RESEARCH</small><strong>Call for papers & streams</strong></a><a href="#important-dates-2"><small>DEADLINES</small><strong>Important dates</strong></a><a href="#hotel-information"><small>PLAN YOUR VISIT</small><strong>Hotels & travel</strong></a></div></div>
- <section class="section"><div class="container welcome-grid ${news?'':'no-news'}"><div class="welcome">${templateHtml('home-welcome')}</div>${news}</div></section>
- <section class="section alt scope-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Many perspectives. A shared conversation.</span><h2>Conference scope</h2></div><a href="#scope">Explore the full scope</a></div><div class="scope-grid">${templateHtml('home-scope')}</div></div></section>
- ${db.settings.speakers_status==='published'?`<section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Ideas that move the field</span><h2>Invited speakers</h2></div><a href="#keynote-speakers">Talks & biographies</a></div>${db.speakers.length?`<div class="speaker-grid">${[...db.speakers].sort((a,b)=>a.order-b.order).map(p=>`<a class="speaker-card" href="#keynote-speakers?speaker=${encodeURIComponent(p.speaker_id)}">${p.image?`<div class="portrait"><img loading="lazy" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}"></div>`:''}<h3>${esc(p.name)}</h3><div class="affiliation">${esc(p.affiliation)}</div><div class="talk">${esc(p.talk_title)}</div></a>`).join('')}</div>`:pending('Speakers to be announced','The invited speakers and their talks will be introduced here.')}</div></section>`:""}
- ${isProgramPublished()?`<section class="section alt"><div class="container"><div class="section-heading"><div><span class="eyebrow">6–9 June 2027</span><h2>Conference programme</h2></div><a href="#schedule">Programme & social events</a></div>${isProgramPublished()?`<div class="day-overview">${conferenceDays.map(date=>{const rows=program.sessions.filter(p=>p.date===date);const featured=rows.filter(p=>['keynote','plenary','doctoral'].includes(p.type));return `<a href="#schedule?day=${date}"><span>${dayLabel(date).short}</span><strong>${dayLabel(date).long}</strong><p>${featured.length?featured.map(p=>esc(p.title)).join('<br>'):'View the day’s programme'}</p></a>`;}).join('')}</div><p class="program-note">All times are local to Chengdu (${esc(db.settings.timezone_label)}).</p>`:pending('Programme to be announced','The detailed programme for 6–9 June 2027 will be published here.')} </div></section>`:""}`;
+ const news=latestNews();
+ return `${homeHero(db.site)}
+ <section class="section home-welcome-section"><div class="container welcome-grid ${news?'':'no-news'}"><div class="welcome">${templateHtml('home-welcome')}</div>${news}</div></section>
+ <section class="section alt scope-section"><div class="container"><div class="section-heading"><div><h2>Conference scope</h2></div><a href="#scope">Explore the full scope</a></div><div class="scope-grid">${templateHtml('home-scope')}</div></div></section>`;
 }
 function dayLabel(date){const d=new Date(date+'T12:00:00Z');return {short:d.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'}),long:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})};}
 function dateLabel(date,year=true){return new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',...(year?{year:'numeric'}:{}),timeZone:'UTC'});}
@@ -220,7 +292,10 @@ function schedule(){
  if(!views.some(([id])=>id===activeSchedule))activeSchedule='programme';
  const rows=isProgramPublished()?program.sessions.filter(s=>s.type==='social'&&(activeSchedule==='gala'?/gala/i.test(s.title):!/gala/i.test(s.title))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)):[];
  const info=rows.map(s=>`<article class="social-event"><div class="social-timing"><strong>${esc(s.title)}</strong><span>${dateLabel(s.date)} · ${esc(s.start)}${s.end?'–'+esc(s.end):''}</span><span>${esc(s.room)}</span></div>${s.details?`<p>${md(s.details)}</p>`:''}${s.url?`<a ${linkAttrs(s.url)}>Event information</a>`:''}</article>`).join('');
- const body=activeSchedule==='programme'?programme():info||`<div class="event-information">${templateHtml('schedule-'+activeSchedule)}</div>`;
+ const copy=templateHtml('schedule-'+activeSchedule);
+ const label=views.find(([id])=>id===activeSchedule)[1];
+ const body=activeSchedule==='programme'?programme()
+  :info||(copy?`<div class="event-information">${copy}</div>`:pending(label,'Details will be published when available.'));
  return `<div class="schedule-tabs" role="tablist" aria-label="Schedule sections">${views.map(([id,title])=>`<button type="button" role="tab" id="schedule-tab-${id}" data-schedule-tab="${id}" aria-selected="${id===activeSchedule}" aria-controls="schedule-panel" tabindex="${id===activeSchedule?'0':'-1'}">${title}</button>`).join('')}</div><section id="schedule-panel" role="tabpanel" aria-labelledby="schedule-tab-${activeSchedule}">${body}</section>`;
 }
 function hotels(){
@@ -245,13 +320,16 @@ function streamsHtml(){
 function detail(page){
  let body=templateHtml('page-'+page.page_id);
  if(page.visible===false)body=pending(page.page_id==='venue'?'Venue to be confirmed':'Committee information to be announced','This information will be published when available.');
+ else if(page.page_id==='schedule')body=schedule();
+ else if(page.content_status==='draft'&&['community','awards'].includes(page.page_id))body='<p class="notice">Details will be announced.</p>';
  else if(page.content_status!=='published')body=pending(page.title+' to be announced','This information will be published when available.');
  else if(page.page_id==='streams')body=streamsHtml();
- else if(page.page_id==='schedule')body=schedule();
  else if(page.page_id==='keynote-speakers')body=speakers();
  else if(page.page_id==='committees')body=page.content_status==='published'?committees():pending('Committee members to be announced','The GDN 2027 committee members will be announced here.');
  else if(page.page_id==='important-dates-2')body=importantDates();
  else if(page.page_id==='hotel-information')body=body.replace('<div id="hotel-list"></div>',hotels());
+ else if(page.page_id==='tourism-info')body=body.replace('<summary>Photo credits</summary>',
+  '<summary>Photo credits</summary><p><a href="static/images/home/credits.html">Homepage photo sources and licences</a></p>');
  else if(page.page_id==='registration' && db.fees.length)body=`<div class="table-scroll"><table><thead><tr><th>Fees (${esc(db.settings.currency)})</th><th>Early bird${db.settings.early_bird_until?'<br>until '+dateLabel(db.settings.early_bird_until,false):''}</th><th>Regular${db.settings.regular_until?'<br>until '+dateLabel(db.settings.regular_until,false):''}</th></tr></thead><tbody>${db.fees.map(f=>`<tr><td>${esc(f.category)}</td><td>${Number(f.early_amount).toFixed(2)}</td><td>${Number(f.regular_amount).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`+body.replace(/<div class="coming-soon">.*?<\/div>/s,'');
  return `<div class="page-head"><div class="container"><h1>${esc(page.title)}</h1></div></div><div class="page-content ${page.page_id==='schedule'?'programme-content':''}">${page.intro?'<p>'+md(page.intro)+'</p>':''}${body}</div>`;
 }
@@ -266,7 +344,9 @@ function render(){
  const speaker=params.get('speaker');if(speaker)activeSpeaker=speaker;
  if(route==='schedule')activeSchedule=params.get('view')||'programme';
  const page=visiblePages().find(p=>p.page_id===route);
+ stopHomeCarousel?.();
  main.innerHTML=route==='home'?home():page?detail(page):`<div class="container loading"><h1>Page not found</h1><p><a href="#home">Return to the conference homepage</a></p></div>`;
+ stopHomeCarousel=route==='home'?initHomeCarousel():undefined;
  document.title=(page?page.title+' · ':'')+db.site.title+' · '+db.site.location;
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===route));
  document.querySelectorAll('nav details').forEach(d=>{d.classList.toggle('active',d.dataset.group===page?.menu_group);d.open=false;});
@@ -307,9 +387,8 @@ async function loadPublicData(){
    const [a,b,c]=await Promise.all(['conference.json','program.json','content.json'].map(name=>fetch('static/data/'+name,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Conference data unavailable');return r.json();})));
    if(!a.build_id||a.build_id!==b.build_id||a.build_id!==c.build_id)throw new Error('Data update in progress');
    content=c;db={...FIXED_CONFERENCE,...a,pages:c.pages,site:{...FIXED_CONFERENCE.site,...a.site,program_pdf:a.settings.program_pdf}};program=b;
-   const bar=document.querySelectorAll('.topline .container>span');
-   if(bar[0])bar[0].textContent=db.site.full_title;
-   if(bar[1])bar[1].textContent=db.site.date_label+' · '+db.site.location;
+   const dateLocation=$('.topline .container>span:last-child');
+   if(dateLocation)dateLocation.textContent=db.site.date_label+' · '+db.site.location;
    nav();render();window.addEventListener('hashchange',render);return;
   }catch(error){lastError=error;}
  }

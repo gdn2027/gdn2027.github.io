@@ -17,11 +17,44 @@ nav details:not([open]) .dropdown{display:none}
 
 .venue-intro figure{margin:0}.venue-intro figcaption{font-size:12px;color:var(--muted);margin-top:8px}.committee-person p:empty{display:none}
 
-.topline .container{align-items:center}.topline .container>span{min-width:0}.topline .container>span:last-child{flex-shrink:0}
-@media(max-width:760px){.topline .container{flex-direction:column;gap:4px;text-align:center}.topline .container span:first-child{display:block;line-height:1.4}}
+.topline .container{justify-content:flex-end;align-items:center}
+.topline .container>span:not(:last-child){display:none}
+.topline .container>span:last-child{display:block}
+@media(max-width:760px){.topline .container{justify-content:center;text-align:center}}
 
 @media(max-width:760px){.quick-grid{grid-template-columns:1fr}.quick-grid a{border-right:0;padding-left:0!important}.quick-grid a:last-child{border-bottom:0}}
 
 .stream-body{font-size:1rem;line-height:1.7}
 .stream-body :where(p,ul,ol,blockquote){margin-block:0 .85em}
 .stream-body li{margin-block-end:.35em}
+
+.home-hero{padding:clamp(13px,1.55vw,23px) clamp(12px,4vw,32px) 0}
+.home-frame{padding:clamp(9px,1.45vw,20px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 4px 18px #142b3f0c}
+.home-intro{padding:clamp(4px,1vw,12px) clamp(4px,1vw,13px) 0;margin-bottom:clamp(11px,1.4vw,19px)}
+.home-intro h1{font-size:clamp(17px,4.25vw,51px);font-weight:650;letter-spacing:-.028em;line-height:1.13;margin:0 0 9px}
+.home-intro .conference-prefix{display:block;margin-bottom:6px;font-size:clamp(12px,2vw,18px);font-weight:650;letter-spacing:.015em;color:var(--red-deep)}
+.home-intro .conference-name{display:block;white-space:nowrap}
+.home-intro h1 em{font-style:normal;font-weight:500}
+.home-intro p{margin:10px 0;max-width:60ch}
+.home-intro-details{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
+.home-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--text);font-size:clamp(13px,1.55vw,16px);line-height:1.45}
+.home-meta span+span{padding-inline-start:10px;border-inline-start:1px solid #cbd4da}
+.home-meta span:first-child{font-weight:650;color:var(--ink)}
+.home-actions{display:flex;flex-wrap:wrap;gap:8px}
+.home-actions .btn{min-height:40px;padding:8px 14px;border-radius:5px}
+.home-actions .outline:hover{background:#fcf0f2}
+.home-carousel{position:relative;isolation:isolate;border-radius:8px;overflow:hidden;background:var(--light)}
+.hero-photo-stage{position:relative;height:clamp(164px,calc(34vw + 62px),375px)}
+.hero-photo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease-in-out}
+.hero-photo-stage img.current{opacity:1}
+.hero-photo-arrow{position:absolute;z-index:1;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;background:#1025379e;border:1px solid #ffffffa6;border-radius:50%;color:#fff}
+.hero-photo-arrow:hover{background:#102537}
+.hero-photo-arrow span{font-size:32px;line-height:1}
+.hero-photo-arrow.previous{left:clamp(8px,1.4vw,16px)}
+.hero-photo-arrow.next{right:clamp(8px,1.4vw,16px)}
+.home-welcome-section{padding-top:clamp(24px,3vw,37px)}
+.welcome .conference-announcement{font-size:clamp(18px,1.7vw,23px);line-height:1.48;color:var(--ink)}
+@media(max-width:500px){
+ .home-intro-details{display:grid}
+ .home-actions .btn{min-height:44px;padding-inline:11px;font-size:13px}
+}
