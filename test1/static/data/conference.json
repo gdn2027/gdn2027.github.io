@@ -1,0 +1,122 @@
+{
+  "site": {
+    "title": "GDN 2027",
+    "full_title": "27th International Conference on Group Decision and Negotiation",
+    "date_label": "6–9 June 2027",
+    "location": "Chengdu, China",
+    "email": "gdn2027@gdnconference.org",
+    "hero_image": "static/images/home/panda-base.webp",
+    "venue_image": "static/images/scu-wangjiang-gate.png",
+    "venue_status": "pending"
+  },
+  "settings": {
+    "program_status": "draft",
+    "speakers_status": "draft",
+    "program_pdf": "",
+    "program_updated": "",
+    "timezone": "Asia/Shanghai",
+    "timezone_label": "China Standard Time · UTC+8",
+    "early_bird_until": "",
+    "regular_until": "",
+    "currency": "CNY"
+  },
+  "speakers": [],
+  "committees": [],
+  "dates": [
+    {
+      "group": "Deadline for Springer LNBIP Conference Proceedings:",
+      "event": "Submission",
+      "date": "2027-01-24",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 2.0,
+      "order": 1.0,
+      "status": "published"
+    },
+    {
+      "group": "Deadline for Springer LNBIP Conference Proceedings:",
+      "event": "Notifications to Authors",
+      "date": "2027-03-07",
+      "previous_date": "",
+      "date_prefix": "by",
+      "group_order": 2.0,
+      "order": 2.0,
+      "status": "published"
+    },
+    {
+      "group": "Deadline for Springer LNBIP Conference Proceedings:",
+      "event": "Camera-ready versions (strictly following the formatting rules)",
+      "date": "2027-03-28",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 2.0,
+      "order": 5.0,
+      "status": "published"
+    },
+    {
+      "group": "Deadline for Local Conference Proceedings:",
+      "event": "Submission",
+      "date": "2027-02-21",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 3.0,
+      "order": 1.0,
+      "status": "published"
+    },
+    {
+      "group": "Deadline for Local Conference Proceedings:",
+      "event": "Notifications to Authors",
+      "date": "2027-03-07",
+      "previous_date": "",
+      "date_prefix": "by",
+      "group_order": 3.0,
+      "order": 2.0,
+      "status": "published"
+    },
+    {
+      "group": "Deadline for Doctoral Consortium:",
+      "event": "Submission",
+      "date": "2027-03-14",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 4.0,
+      "order": 1.0,
+      "status": "published"
+    },
+    {
+      "group": "Conference",
+      "event": "GDN 2027 begins",
+      "date": "2027-06-06",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 6.0,
+      "order": 1.0,
+      "status": "published"
+    },
+    {
+      "group": "Conference",
+      "event": "GDN 2027 ends",
+      "date": "2027-06-09",
+      "previous_date": "",
+      "date_prefix": "",
+      "group_order": 6.0,
+      "order": 2.0,
+      "status": "published"
+    }
+  ],
+  "fees": [],
+  "hotels": [],
+  "news": [
+    {
+      "news_id": "submission-site-launch",
+      "title": "Paper Submission Site Opening Soon",
+      "date": "",
+      "summary": "The GDN 2027 online submission site will open soon. In the meantime, you can find the submission guidelines on the Paper Submission page.",
+      "url": "#paper-submission-2",
+      "status": "published",
+      "order": 1.0
+    }
+  ],
+  "news": [],
+  "build_id": "654674b897dc3c78d295"
+}
