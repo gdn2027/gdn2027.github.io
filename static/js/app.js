@@ -148,14 +148,16 @@ let content={templates:{}}, db, program, activeDay, activeSpeaker, activeSchedul
 const main=$('#main');
 const CHENGDU_PHOTOS = [
  {file:'panda-base.webp', alt:'Two giant pandas eating bamboo at the Chengdu Panda Base', position:'center 6%'},
+ {file:'panda-base-2.webp', alt:'A giant panda eating bamboo shoots', position:'center 45%'},
  {file:'anshun-bridge.webp', alt:'Anshun Bridge over the Jin River at night', position:'center 53%'},
  {file:'chengdu-skyline.webp', alt:'Chengdu’s skyline below the snow-capped mountains', position:'center 77%'},
- {file:'sanxingdui-museum.webp', alt:'Exterior of the new Sanxingdui Museum in Guanghan', position:'center 43%'},
+ {file:'sanxingdui-museum-2.webp', alt:'Bronze head masks in the Sanxingdui Museum', position:'center 50%'},
  {file:'dujiangyan.webp', alt:'The Min River and Dujiangyan Irrigation System', position:'center 58%'},
  {file:'jinli.webp', alt:'Traditional shops and red lanterns on Jinli Street', position:'center 50%'},
  {file:'kuanzhai.webp', alt:'Shops and visitors in Chengdu’s Kuanzhai Alleys', position:'center 55%'},
  {file:'peoples-park.webp', alt:'Visitors at an open-air teahouse in Chengdu’s People’s Park', position:'center 56%'},
  {file:'sichuan-opera.webp', alt:'Sichuan opera performers on a Chengdu stage', position:'center 66%'},
+ {file:'sichuan-opera-2.webp', alt:'A Sichuan opera performer with a red fan', position:'center 40%'},
  {file:'sichuan-hotpot.webp', alt:'Sichuan hotpot with red chilli broth in Chengdu', position:'center 47%'},
  {file:'sichuan-university.webp', alt:'North Gate of Sichuan University’s Wangjiang Campus', position:'center 24%'}
 ].map(({file,...photo})=>({...photo,src:'static/images/home/'+file}));
@@ -192,8 +194,8 @@ function nav(){
   if(!pages.length)return '';
   if(pages.length===1)return `<a href="#${pages[0].page_id}" data-nav="${pages[0].page_id}">${esc(group)}</a>`;
   return `<details name="main-navigation" data-group="${esc(group)}"><summary>${esc(group)}</summary><div class="dropdown">${pages.map(p=>`<a href="#${p.page_id}" data-nav="${p.page_id}">${esc(p.title)}</a>`).join('')}</div></details>`;
- }).join('')+`<a href="mailto:${esc(db.site.email)}" aria-label="Contact the organizers by email">Contact</a>`;
- $('#footer').innerHTML=`<div class="container"><div class="footer-top"><div><a class="wordmark" href="#home">GDN<span>2027</span></a><p>${esc(db.site.full_title)}</p></div><div class="footer-links"><a href="#schedule">Programme</a><a href="#paper-submission-2">Submission</a><a href="#travel">Travel</a><a href="mailto:${esc(db.site.email)}">Contact</a></div></div><div class="footer-bottom"><span>${esc(db.site.date_label)} · ${esc(db.site.location)}</span></div></div>`;
+ }).join('')+`<a href="#contact" data-nav="contact">Contact</a>`;
+ $('#footer').innerHTML=`<div class="container"><div class="footer-top"><div><a class="wordmark" href="#home">GDN<span>2027</span></a><p>${esc(db.site.full_title)}</p></div><div class="footer-links"><a href="#schedule">Programme</a><a href="#paper-submission-2">Submission</a><a href="#travel">Travel</a><a href="#contact">Contact</a></div></div><div class="footer-bottom"><span>Hosted by Sichuan University</span><span>${esc(db.site.date_label)} · ${esc(db.site.location)}</span></div></div>`;
 }
 function isProgramPublished(){return db.settings.program_status==='published' && program.status==='published';}
 function pending(title,body){return `<div class="coming-soon"><span class="status-pill">To be announced</span><h2>${esc(title)}</h2><p>${esc(body)}</p></div>`;}
@@ -217,7 +219,6 @@ function homeHero(site){
    <div class="home-intro">
     ${templateHtml('home-hero-heading')}
     <div class="home-intro-details">
-     <div class="home-meta"><span>${esc(site.date_label)}</span><span>${esc(site.location)}</span></div>
      ${links.length?`<div class="home-actions">${links.map(({pageId,label,buttonClass})=>`<a class="${buttonClass}" href="#${pageId}">${label}</a>`).join('')}</div>`:''}
     </div>
    </div>
@@ -313,9 +314,11 @@ function speakers(){
  if(!speaker)return pending('Invited speakers','The GDN 2027 invited speakers will be announced here.');
  return `<div class="speaker-tabs" role="tablist" aria-label="Invited speakers">${rows.map((s,i)=>`<button type="button" role="tab" id="speaker-tab-${esc(s.speaker_id)}" data-speaker="${esc(s.speaker_id)}" aria-controls="speaker-panel" aria-selected="${s.speaker_id===activeSpeaker}" tabindex="${s.speaker_id===activeSpeaker?'0':'-1'}"><span class="speaker-tab-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${esc(s.name)}</button>`).join('')}</div><section id="speaker-panel" role="tabpanel" aria-labelledby="speaker-tab-${esc(activeSpeaker)}">${speakerPanel(speaker)}</section>`;
 }
+function organizerCount(value){return String(value||'').split(/\n|<br\s*\/?>/i).map(line=>line.trim()).filter(Boolean).length;}
+function organizerLabel(value){return organizerCount(value)===1?'Stream organizer:':'Stream organizers:';}
 function streamsHtml(){
  const rows=content.streams||[];
- return templateHtml('page-streams')+(rows.length?rows.map((s,i)=>`<details class="stream-section" ${i===0?'open':''}><summary>${esc(s.title)}</summary><div class="stream-body">${s.organizers?'<p>Stream organizers:</p><p>'+md(s.organizers)+'</p>':''}${s.description_html?'<p>Stream description:</p>'+s.description_html:''}</div></details>`).join(''):pending('Streams to be announced','The research streams will be announced here.'));
+ return templateHtml('page-streams')+(rows.length?rows.map((s,i)=>`<details class="stream-section" ${i===0?'open':''}><summary>${esc(s.title)}</summary><div class="stream-body">${s.organizers?'<p>'+organizerLabel(s.organizers)+'</p><p>'+md(s.organizers)+'</p>':''}${s.description_html?'<p>Stream description:</p>'+s.description_html:''}</div></details>`).join(''):pending('Streams to be announced','The research streams will be announced here.'));
 }
 function detail(page){
  let body=templateHtml('page-'+page.page_id);
@@ -338,7 +341,7 @@ function render(){
  const hidden=db.pages.some(p=>p.page_id===requested&&p.visible===false);
  const route=hidden?'home':requested;
  if(hidden)history.replaceState(null,'','#home');
- if(route==='contact-us'){history.replaceState(null,'','#home');render();return;}
+ if(route==='contact-us'){history.replaceState(null,'','#contact');render();return;}
  const params=new URLSearchParams(location.hash.split('?')[1]||'');
  const day=params.get('day');if(day)activeDay=day;
  const speaker=params.get('speaker');if(speaker)activeSpeaker=speaker;
@@ -387,7 +390,7 @@ async function loadPublicData(){
    const [a,b,c]=await Promise.all(['conference.json','program.json','content.json'].map(name=>fetch('static/data/'+name,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Conference data unavailable');return r.json();})));
    if(!a.build_id||a.build_id!==b.build_id||a.build_id!==c.build_id)throw new Error('Data update in progress');
    content=c;db={...FIXED_CONFERENCE,...a,pages:c.pages,site:{...FIXED_CONFERENCE.site,...a.site,program_pdf:a.settings.program_pdf}};program=b;
-   const dateLocation=$('.topline .container>span:last-child');
+   const dateLocation=$('.masthead-when');
    if(dateLocation)dateLocation.textContent=db.site.date_label+' · '+db.site.location;
    nav();render();window.addEventListener('hashchange',render);return;
   }catch(error){lastError=error;}
