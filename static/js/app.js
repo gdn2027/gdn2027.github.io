@@ -188,13 +188,13 @@ function md(value){
 function visiblePages(){return db.pages.filter(p=>p.visible!==false);}
 function isVenueConfirmed(){return db.site.venue_status==='confirmed';}
 function nav(){
- const order=['About','Submission','Programme','Proceedings','Hotel & Travel','Registration'];
+ const order=['About','Submission','Programme','Proceedings','Hotel & Travel','Registration','News','Contact'];
  $('#navigation').innerHTML='<a href="#home" data-nav="home">Home</a>'+order.map(group=>{
   const pages=visiblePages().filter(p=>p.menu_group===group).sort((a,b)=>a.order-b.order);
   if(!pages.length)return '';
   if(pages.length===1)return `<a href="#${pages[0].page_id}" data-nav="${pages[0].page_id}">${esc(group)}</a>`;
   return `<details name="main-navigation" data-group="${esc(group)}"><summary>${esc(group)}</summary><div class="dropdown">${pages.map(p=>`<a href="#${p.page_id}" data-nav="${p.page_id}">${esc(p.title)}</a>`).join('')}</div></details>`;
- }).join('')+`<a href="#contact" data-nav="contact">Contact</a>`;
+ }).join('');
  $('#footer').innerHTML=`<div class="container"><div class="footer-top"><div><a class="wordmark" href="#home">GDN<span>2027</span></a><p>${esc(db.site.full_title)}</p></div><div class="footer-links"><a href="#schedule">Programme</a><a href="#paper-submission-2">Submission</a><a href="#travel">Travel</a><a href="#contact">Contact</a></div></div><div class="footer-bottom"><span>Hosted by Sichuan University</span><span>${esc(db.site.date_label)} · ${esc(db.site.location)}</span></div></div>`;
 }
 function isProgramPublished(){return db.settings.program_status==='published' && program.status==='published';}
@@ -204,6 +204,11 @@ function latestNews(){
  const rows=[...(db.news||[])].filter(n=>n.status==='published').sort((a,b)=>a.order-b.order);
  if(!rows.length)return '';
  return `<aside class="welcome-news"><h2>Latest news</h2>${rows.map(n=>`<article class="news-item">${n.date?`<time datetime="${esc(n.date)}">${dateLabel(n.date)}</time>`:''}<h3>${esc(n.title)}</h3><p>${md(n.summary)}</p>${n.url?`<a class="text-link" ${linkAttrs(n.url)}>Read more <span aria-hidden="true">→</span></a>`:''}</article>`).join('')}</aside>`;
+}
+function newsArchive(){
+ const rows=[...(db.news||[])].filter(n=>n.status==='published').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.order-b.order);
+ if(!rows.length)return pending('News','Conference announcements will be published here.');
+ return `<div class="news-archive">${rows.map(n=>`<article class="news-entry">${n.date?`<time datetime="${esc(n.date)}">${dateLabel(n.date)}</time>`:''}<h2>${esc(n.title)}</h2><p>${md(n.summary)}</p>${n.url?`<a class="text-link" ${linkAttrs(n.url)}>Read more <span aria-hidden="true">→</span></a>`:''}</article>`).join('')}</div>`;
 }
 function homeHero(site){
  const preferred=safeUrl(site.hero_image);
@@ -326,6 +331,7 @@ function detail(page){
  else if(page.page_id==='schedule')body=schedule();
  else if(page.content_status==='draft'&&['community','awards'].includes(page.page_id))body='<p class="notice">Details will be announced.</p>';
  else if(page.content_status!=='published')body=pending(page.title+' to be announced','This information will be published when available.');
+ else if(page.page_id==='news')body=newsArchive();
  else if(page.page_id==='streams')body=streamsHtml();
  else if(page.page_id==='keynote-speakers')body=speakers();
  else if(page.page_id==='committees')body=page.content_status==='published'?committees():pending('Committee members to be announced','The GDN 2027 committee members will be announced here.');

@@ -109,13 +109,22 @@
   "news": [
     {
       "news_id": "submission-site-launch",
+      "title": "Paper Submission System Is Now Open",
+      "date": "2027-01-01",
+      "summary": "The EasyChair submission system for GDN 2027 is now open. Papers can be submitted through the GDN 2027 conference page on EasyChair.",
+      "url": "https://easychair.org/conferences/?conf=gdn2027",
+      "status": "published",
+      "order": 1.0
+    },
+    {
+      "news_id": "submission-site-announcement",
       "title": "Paper Submission Site Opening Soon",
-      "date": "",
+      "date": "2026-12-18",
       "summary": "The GDN 2027 online submission site will open soon. In the meantime, you can find the submission guidelines on the Paper Submission page.",
       "url": "#paper-submission-2",
       "status": "published",
-      "order": 1.0
+      "order": 2.0
     }
   ],
-  "build_id": "2a87339421e4bbcb14c8"
+  "build_id": "97da6cb3cbc767e5313b"
 }

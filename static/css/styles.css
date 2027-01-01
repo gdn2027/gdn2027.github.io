@@ -94,3 +94,13 @@ nav details:not([open]) .dropdown{display:none}
 .contact-card dd{margin:7px 0 0}
 .contact-email{font-size:clamp(19px,3vw,28px);font-weight:600;color:var(--ink);overflow-wrap:anywhere;user-select:all}
 @media(max-width:760px){.contact-card{padding:22px 20px}.page-content .contact-card h2{font-size:24px}}
+
+/* News 列表页 */
+.news-archive{display:grid;gap:20px;max-width:900px}
+.news-entry{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);padding:24px 28px}
+.news-entry time,.news-entry-undated{display:block;font-size:13px;color:var(--muted);letter-spacing:.02em;margin-bottom:7px}
+.page-content .news-entry h2{border:0;padding:0;margin:0 0 10px;font-size:22px;letter-spacing:-.2px}
+.news-entry p{margin:0 0 12px}
+.news-entry p:last-child{margin-bottom:0}
+.news-entry .text-link{display:inline-block;font-weight:650;font-size:15px}
+@media(max-width:760px){.news-entry{padding:20px}.page-content .news-entry h2{font-size:20px}}
